@@ -49,6 +49,8 @@ export const BUSINESS = {
       'https://www.openstreetmap.org/?mlat=59.409873&mlon=24.734739#map=17/59.409873/24.734739',
     googleMapsDirect:
       'https://www.google.com/maps/search/?api=1&query=59.409873,24.734739',
+    googleReviews:
+      'https://www.google.com/maps/search/?api=1&query=TS+Autoteenindus+P%C3%A4rnu+maantee+148+Tallinn',
   },
 } as const;
 

@@ -17,6 +17,7 @@ export interface Props {
     | 'menu'
     | 'external'
     | 'shield'
+    | 'star'
     | 'facebook'
     | 'instagram';
   size?: number;
@@ -120,6 +121,9 @@ const { name, size = 20, class: className = '' } = Astro.props;
       <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z" />
       <path d="M9.5 12l1.8 1.8 3.7-3.8" />
     </>
+  )}
+  {name === 'star' && (
+    <path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.2 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.2 5.9-.8L12 3.5z" />
   )}
   {name === 'facebook' && (
     <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z" />

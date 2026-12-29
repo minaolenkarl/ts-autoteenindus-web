@@ -24,13 +24,10 @@ function switchLangHref(target: Lang): string {
       <span class="brand__mark" aria-hidden="true">
         <span class="brand__t">T</span><span class="brand__s">S</span>
       </span>
-      <span class="brand__text">
-        <span class="brand__name">TS Autoteenindus</span>
-        <span class="brand__sub">Pärnu mnt 148, Tallinn</span>
-      </span>
+      <span class="brand__name">TS Autoteenindus</span>
     </a>
 
-    <nav class="main-nav" aria-label="Main navigation">
+    <nav class="main-nav" aria-label={t.nav.mainNavLabel}>
       <a href={`${base}#teenused`}>{t.nav.services}</a>
       <a href={`${base}#hinnakiri`}>{t.nav.pricing}</a>
       <a href={`${base}#protsess`}>{t.nav.process}</a>
@@ -43,9 +40,10 @@ function switchLangHref(target: Lang): string {
         <LiveStatus lang={lang} variant="compact" surface="dark" />
       </div>
 
-      <a href={BUSINESS.phone.href} class="header-phone">
-        <Icon name="phone" size={16} />
-        <span>{BUSINESS.phone.display}</span>
+      <a href={BUSINESS.phone.href} class="header-phone" aria-label={`${t.nav.phonePrefix} ${BUSINESS.phone.international}`}>
+        <Icon name="phone" size={15} />
+        <span class="header-phone__label">{t.nav.phonePrefix}</span>
+        <span class="header-phone__num">{BUSINESS.phone.display}</span>
       </a>
 
       <div class="lang-switch" role="group" aria-label={t.nav.langLabel}>
@@ -86,7 +84,7 @@ function switchLangHref(target: Lang): string {
       <div class="mobile-drawer__top">
         <LiveStatus lang={lang} variant="full" surface="dark" />
       </div>
-      <nav class="mobile-nav" aria-label="Mobile navigation">
+      <nav class="mobile-nav" aria-label={t.nav.mobileNavLabel}>
         <a href={`${base}#teenused`} data-drawer-link>{t.nav.services}</a>
         <a href={`${base}#hinnakiri`} data-drawer-link>{t.nav.pricing}</a>
         <a href={`${base}#protsess`} data-drawer-link>{t.nav.process}</a>
@@ -167,22 +165,11 @@ function switchLangHref(target: Lang): string {
     color: var(--ink-on-dark);
   }
 
-  .brand__text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
   .brand__name {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.98rem;
-  }
-
-  .brand__sub {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--ink-on-dark-muted);
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
   .main-nav {
@@ -196,6 +183,7 @@ function switchLangHref(target: Lang): string {
     font-weight: 500;
     color: var(--ink-on-dark-muted);
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .main-nav a:hover {
@@ -206,45 +194,74 @@ function switchLangHref(target: Lang): string {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-shrink: 0;
   }
 
   .header-status,
-  .header-phone,
   .header-cta {
     display: none;
   }
 
   .header-phone {
+    display: inline-flex;
     align-items: center;
     gap: 6px;
+    padding: 7px 11px;
+    background-color: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
-    font-size: 0.86rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--ink-on-dark);
     text-decoration: none;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header-phone__label {
+    color: var(--ink-on-dark-muted);
+    font-family: var(--font-body);
+    font-weight: 500;
   }
 
   .header-phone:hover {
-    color: #E3564F;
+    border-color: var(--accent);
+    color: var(--ink-on-dark);
   }
 
   .lang-switch {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     border: 1px solid var(--border-dark);
     border-radius: var(--radius-sm);
     background-color: var(--bg-dark-elevated);
-    overflow: hidden;
   }
 
   .lang-switch__link {
-    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 7px 9px;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     text-decoration: none;
     color: var(--ink-on-dark-muted);
+  }
+
+  .lang-switch__link:first-child {
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+  }
+
+  .lang-switch__link:last-child {
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
   }
 
   .lang-switch__link:hover {
@@ -254,6 +271,15 @@ function switchLangHref(target: Lang): string {
   .lang-switch__link.is-active {
     background-color: var(--accent);
     color: var(--accent-ink);
+  }
+
+  @media (max-width: 479px) {
+    .brand__name {
+      display: none;
+    }
+    .header-phone__label {
+      display: none;
+    }
   }
 
   .menu-toggle {
@@ -322,14 +348,14 @@ function switchLangHref(target: Lang): string {
     padding: 8px 14px;
   }
 
-  @media (min-width: 1080px) {
+  @media (min-width: 1120px) {
     .main-nav {
       display: flex;
     }
 
-    .header-phone,
     .header-cta {
       display: inline-flex;
+      white-space: nowrap;
     }
 
     .menu-toggle,
@@ -338,7 +364,7 @@ function switchLangHref(target: Lang): string {
     }
   }
 
-  @media (min-width: 1240px) {
+  @media (min-width: 1320px) {
     .header-status {
       display: block;
     }

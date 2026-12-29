@@ -44,24 +44,26 @@ export interface SiteCopy {
     gallery: string;
     contact: string;
     quoteCta: string;
+    phonePrefix: string;
+    mainNavLabel: string;
+    mobileNavLabel: string;
     menuOpen: string;
     menuClose: string;
     langLabel: string;
   };
   hero: {
-    eyebrow: string;
     headline: string;
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
     factLocationLabel: string;
     factLocationValue: string;
-    factHoursLabel: string;
-    factHoursValue: string;
+    factWarrantyLabel: string;
+    factWarrantyValue: string;
     factRateLabel: string;
     factRateValue: string;
-    factSinceLabel: string;
-    factSinceValue: string;
+    factReviewsLabel: string;
+    factReviewsCta: string;
     photoAlt: string;
   };
   services: {
@@ -73,6 +75,13 @@ export interface SiteCopy {
     priceListNote: string;
     priceColService: string;
     priceColPrice: string;
+    priceFilters: {
+      all: string;
+      repair: string;
+      diag: string;
+      climate: string;
+      tires: string;
+    };
     priceItems: PriceItem[];
     askQuoteCta: string;
   };
@@ -95,6 +104,9 @@ export interface SiteCopy {
     title: string;
     lead: string;
     directCallPrefix: string;
+    warrantyTitle: string;
+    warrantyText: string;
+    reviewsCta: string;
     fields: {
       name: string;
       namePlaceholder: string;
@@ -208,13 +220,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       process: 'Tööprotsess',
       gallery: 'Töökoda',
       contact: 'Kontakt',
-      quoteCta: 'Küsi tasuta hinnapakkumist',
+      quoteCta: 'Hinnapäring',
+      phonePrefix: 'Tel:',
+      mainNavLabel: 'Põhinavigatsioon',
+      mobileNavLabel: 'Mobiilinavigatsioon',
       menuOpen: 'Ava menüü',
       menuClose: 'Sulge menüü',
       langLabel: 'Keelevalik',
     },
     hero: {
-      eyebrow: 'Pärnu maantee 148, Tallinn · E-R 09:00-18:00',
       headline: 'Autode hooldus, remont ja diagnostika Tallinnas',
       subheadline:
         'Teostame sõiduautode hooldus- ja remonditöid rehvivahetusest kuni mootori- ja käigukastiremondini. Otse suhtlus mehaanikuga, selged hinnad ja täpne töö.',
@@ -222,12 +236,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       secondaryCta: 'Helista 5558 2611',
       factLocationLabel: 'Töökoda',
       factLocationValue: 'Pärnu mnt 148, Tallinn',
-      factHoursLabel: 'Avatud',
-      factHoursValue: 'E-R 09:00-18:00',
+      factWarrantyLabel: 'Tööde ja varuosade garantii',
+      factWarrantyValue: '2 aastat (VÕS)',
       factRateLabel: 'Töötund',
-      factRateValue: '42 €/h',
-      factSinceLabel: 'Tegutseb alates',
-      factSinceValue: '2019 (reg. 14779056)',
+      factRateValue: '42 €/h (sis. KM)',
+      factReviewsLabel: 'Google arvustused',
+      factReviewsCta: 'Vaata klientide tagasisidet',
       photoAlt:
         'Must Ford Mustang GT kabriolett pargitud TS Autoteenindus töökoja ees aadressil Pärnu maantee 148, Tallinn',
     },
@@ -324,6 +338,13 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Hinnad sisaldavad käibemaksu (24%). Täpne pakkumine koostatakse vastavalt sõiduki margile, mudelile ja töö mahule.',
       priceColService: 'Teenus',
       priceColPrice: 'Hind',
+      priceFilters: {
+        all: 'Kõik',
+        repair: 'Hooldus ja remont',
+        diag: 'Diagnostika',
+        climate: 'Kliima',
+        tires: 'Rehvid ja veljed',
+      },
       priceItems: [
         { service: 'Hooldus- ja remonditööd', price: '42 €/h', category: 'repair' },
         { service: 'Diagnostika', price: '42 €/h', category: 'diag' },
@@ -445,6 +466,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Küsi tasuta hinnapakkumist',
       lead: 'Täida vorm ja vastame tööpäevadel esimesel võimalusel. Varuosade täpseks pakkumiseks lisa auto registreerimisnumber või VIN-kood.',
       directCallPrefix: 'Kiire küsimus? Helista otse:',
+      warrantyTitle: '2-aastane garantii ja läbipaistev hind',
+      warrantyText:
+        'Kõigile teostatud remonditöödele ja meie tarnitud uutele varuosadele kehtib Eesti seadusest tulenev 2-aastane pretensiooniõigus (VÕS). Lisatööd kinnitatakse alati enne tegemist.',
+      reviewsCta: 'Vaata TS Autoteeninduse Google arvustusi',
       fields: {
         name: 'Täisnimi',
         namePlaceholder: 'Nt Mart Tamm',
@@ -590,13 +615,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       process: 'Process',
       gallery: 'Workshop',
       contact: 'Contact',
-      quoteCta: 'Request Free Quote',
+      quoteCta: 'Free Quote',
+      phonePrefix: 'Call:',
+      mainNavLabel: 'Main navigation',
+      mobileNavLabel: 'Mobile navigation',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       langLabel: 'Language selector',
     },
     hero: {
-      eyebrow: 'Pärnu maantee 148, Tallinn · Mon-Fri 09:00-18:00',
       headline: 'Vehicle maintenance, repair, and diagnostics in Tallinn',
       subheadline:
         'We handle passenger car servicing from seasonal tire changes to full engine and gearbox rebuilds. Direct communication with the mechanic, clear pricing, and precise work.',
@@ -604,12 +631,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       secondaryCta: 'Call 5558 2611',
       factLocationLabel: 'Workshop',
       factLocationValue: 'Pärnu mnt 148, Tallinn',
-      factHoursLabel: 'Opening Hours',
-      factHoursValue: 'Mon-Fri 09:00-18:00',
+      factWarrantyLabel: 'Work & Parts Warranty',
+      factWarrantyValue: '2 Years (Estonian Law)',
       factRateLabel: 'Labor Rate',
-      factRateValue: '42 €/h',
-      factSinceLabel: 'Operating since',
-      factSinceValue: '2019 (reg. 14779056)',
+      factRateValue: '42 €/h (incl. VAT)',
+      factReviewsLabel: 'Google Reviews',
+      factReviewsCta: 'Read customer reviews',
       photoAlt:
         'Black Ford Mustang GT convertible parked outside the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn',
     },
@@ -706,6 +733,13 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Prices include Estonian VAT (24%). Exact quotes are prepared based on vehicle make, model, and inspection findings.',
       priceColService: 'Service',
       priceColPrice: 'Price',
+      priceFilters: {
+        all: 'All',
+        repair: 'Repair & Maintenance',
+        diag: 'Diagnostics',
+        climate: 'AC & Climate',
+        tires: 'Tires & Wheels',
+      },
       priceItems: [
         { service: 'Maintenance and repair labor', price: '42 €/h', category: 'repair' },
         { service: 'Diagnostics', price: '42 €/h', category: 'diag' },
@@ -827,6 +861,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Request a Free Quote',
       lead: 'Fill out the form and we will reply promptly during working hours. Adding your registration plate or VIN allows exact parts pricing.',
       directCallPrefix: 'Need an urgent answer? Call directly:',
+      warrantyTitle: '2-Year Statutory Warranty & Clear Quotes',
+      warrantyText:
+        'All repair work and new spare parts supplied by TS Autoteenindus OÜ carry a 2-year consumer warranty under Estonian law (VÕS). Additional work is always approved with you first.',
+      reviewsCta: 'Read TS Autoteenindus Google Reviews',
       fields: {
         name: 'Full Name',
         namePlaceholder: 'e.g. John Smith',
@@ -972,13 +1010,15 @@ export const COPY: Record<Lang, SiteCopy> = {
       process: 'Процесс',
       gallery: 'Мастерская',
       contact: 'Контакты',
-      quoteCta: 'Бесплатный расчет цены',
+      quoteCta: 'Расчет цены',
+      phonePrefix: 'Тел:',
+      mainNavLabel: 'Основная навигация',
+      mobileNavLabel: 'Мобильная навигация',
       menuOpen: 'Открыть меню',
       menuClose: 'Закрыть меню',
       langLabel: 'Выбор языка',
     },
     hero: {
-      eyebrow: 'Pärnu maantee 148, Таллинн · Пн-Пт 09:00-18:00',
       headline: 'Обслуживание, ремонт и диагностика автомобилей в Таллинне',
       subheadline:
         'Выполняем полный спектр работ для легковых автомобилей: от сезонного шиномонтажа до капитального ремонта двигателя и коробки передач. Прямое общение с механиком и понятные цены.',
@@ -986,12 +1026,12 @@ export const COPY: Record<Lang, SiteCopy> = {
       secondaryCta: 'Позвонить 5558 2611',
       factLocationLabel: 'Адрес сервиса',
       factLocationValue: 'Pärnu mnt 148, Таллинн',
-      factHoursLabel: 'Часы работы',
-      factHoursValue: 'Пн-Пт 09:00-18:00',
+      factWarrantyLabel: 'Гарантия на работы и запчасти',
+      factWarrantyValue: '2 года (по VÕS)',
       factRateLabel: 'Нормо-час',
-      factRateValue: '42 €/ч',
-      factSinceLabel: 'Работаем с',
-      factSinceValue: '2019 (рег. 14779056)',
+      factRateValue: '42 €/ч (с НСО)',
+      factReviewsLabel: 'Отзывы в Google',
+      factReviewsCta: 'Смотреть отзывы клиентов',
       photoAlt:
         'Черный кабриолет Ford Mustang GT припаркован перед автосервисом TS Autoteenindus по адресу Pärnu maantee 148, Таллинн',
     },
@@ -1088,6 +1128,13 @@ export const COPY: Record<Lang, SiteCopy> = {
         'Цены указаны с учетом НСО Эстонии (24%). Точная стоимость рассчитывается по марке, модели автомобиля и результатам осмотра.',
       priceColService: 'Услуга',
       priceColPrice: 'Цена',
+      priceFilters: {
+        all: 'Все',
+        repair: 'ТО и ремонт',
+        diag: 'Диагностика',
+        climate: 'Кондиционер',
+        tires: 'Шины и диски',
+      },
       priceItems: [
         { service: 'Обслуживание и ремонтные работы', price: '42 €/ч', category: 'repair' },
         { service: 'Диагностика', price: '42 €/ч', category: 'diag' },
@@ -1209,6 +1256,10 @@ export const COPY: Record<Lang, SiteCopy> = {
       title: 'Запросить бесплатный расчет цены',
       lead: 'Заполните форму, и мы ответим в рабочее время. Укажите госномер или VIN-код для точного подбора запчастей.',
       directCallPrefix: 'Срочный вопрос? Позвоните напрямую:',
+      warrantyTitle: 'Гарантия 2 года и прозрачная смета',
+      warrantyText:
+        'На все выполненные работы и поставленные нами новые запчасти действует законная 2-летняя гарантия для потребителей (VÕS). Дополнительные работы всегда согласуются заранее.',
+      reviewsCta: 'Смотреть отзывы TS Autoteenindus в Google',
       fields: {
         name: 'Имя и фамилия',
         namePlaceholder: 'Напр. Алексей Иванов',

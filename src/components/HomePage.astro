@@ -44,7 +44,6 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       <div class="hero__status-row">
         <LiveStatus lang={lang} variant="full" surface="dark" />
       </div>
-      <p class="eyebrow">{t.hero.eyebrow}</p>
       <h1>{t.hero.headline}</h1>
       <p class="hero__lead">{t.hero.subheadline}</p>
       <div class="hero__actions">
@@ -65,7 +64,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
           src={heroPhoto}
           formats={['avif', 'webp']}
           widths={[640, 960, 1280]}
-          sizes="(max-width: 900px) 100vw, 50vw"
+          sizes="(max-width: 960px) 100vw, 52vw"
           alt={t.hero.photoAlt}
           loading="eager"
           fetchpriority="high"
@@ -82,16 +81,30 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <dd>{t.hero.factLocationValue}</dd>
       </div>
       <div class="hero-facts__item">
-        <dt>{t.hero.factHoursLabel}</dt>
-        <dd>{t.hero.factHoursValue}</dd>
-      </div>
-      <div class="hero-facts__item">
         <dt>{t.hero.factRateLabel}</dt>
         <dd>{t.hero.factRateValue}</dd>
       </div>
       <div class="hero-facts__item">
-        <dt>{t.hero.factSinceLabel}</dt>
-        <dd>{t.hero.factSinceValue}</dd>
+        <dt>{t.hero.factWarrantyLabel}</dt>
+        <dd class="hero-facts__with-icon">
+          <Icon name="shield" size={16} class="hero-facts__icon" />
+          <span>{t.hero.factWarrantyValue}</span>
+        </dd>
+      </div>
+      <div class="hero-facts__item">
+        <dt>{t.hero.factReviewsLabel}</dt>
+        <dd>
+          <a
+            href={BUSINESS.links.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-facts__review-link"
+          >
+            <Icon name="star" size={15} class="hero-facts__star" />
+            <span>{t.hero.factReviewsCta}</span>
+            <Icon name="external" size={13} />
+          </a>
+        </dd>
       </div>
     </dl>
   </div>
@@ -147,23 +160,43 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </div>
       </div>
 
-      <div class="price-table-wrap">
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th scope="col">{t.services.priceColService}</th>
-              <th scope="col" class="price-table__num">{t.services.priceColPrice}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {t.services.priceItems.map((row) => (
+      <div class="price-panel">
+        <div class="price-filters" role="group" aria-label={t.services.priceListTitle}>
+          <button type="button" class="price-filter-btn is-active" data-price-filter="all" aria-pressed="true">
+            {t.services.priceFilters.all} ({t.services.priceItems.length})
+          </button>
+          <button type="button" class="price-filter-btn" data-price-filter="repair" aria-pressed="false">
+            {t.services.priceFilters.repair}
+          </button>
+          <button type="button" class="price-filter-btn" data-price-filter="diag" aria-pressed="false">
+            {t.services.priceFilters.diag}
+          </button>
+          <button type="button" class="price-filter-btn" data-price-filter="climate" aria-pressed="false">
+            {t.services.priceFilters.climate}
+          </button>
+          <button type="button" class="price-filter-btn" data-price-filter="tires" aria-pressed="false">
+            {t.services.priceFilters.tires}
+          </button>
+        </div>
+
+        <div class="price-table-wrap">
+          <table class="price-table" data-price-table>
+            <thead>
               <tr>
-                <td>{row.service}</td>
-                <td class="price-table__num">{row.price}</td>
+                <th scope="col">{t.services.priceColService}</th>
+                <th scope="col" class="price-table__num">{t.services.priceColPrice}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {t.services.priceItems.map((row) => (
+                <tr data-price-cat={row.category}>
+                  <td>{row.service}</td>
+                  <td class="price-table__num">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -264,16 +297,22 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </a>
       </div>
 
-      <div class="quote-photo-card">
-        <Picture
-          src={enginesPhoto}
-          formats={['avif', 'webp']}
-          widths={[480, 800]}
-          sizes="(max-width: 960px) 100vw, 420px"
-          alt={t.gallery.items[1].alt}
-          loading="lazy"
-          class="quote-photo-card__img"
-        />
+      <div class="quote-warranty-card">
+        <div class="quote-warranty-card__head">
+          <Icon name="shield" size={20} class="quote-warranty-card__icon" />
+          <h3>{t.quote.warrantyTitle}</h3>
+        </div>
+        <p>{t.quote.warrantyText}</p>
+        <a
+          href={BUSINESS.links.googleReviews}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary btn--sm quote-warranty-card__link"
+        >
+          <Icon name="star" size={15} class="quote-warranty-card__star" />
+          <span>{t.quote.reviewsCta}</span>
+          <Icon name="external" size={14} />
+        </a>
       </div>
     </div>
 
@@ -433,7 +472,10 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </div>
 
         {turnstileSiteKey && (
-          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+          <>
+            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
+            <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+          </>
         )}
 
         <div id="q-form-error" class="form-banner form-banner--error" role="alert" hidden></div>
@@ -566,6 +608,25 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 </section>
 
 <script>
+  // Interactive category filter tabs for the 17-item price table
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-price-filter]');
+  const priceRows = document.querySelectorAll<HTMLTableRowElement>('[data-price-table] tbody tr');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-price-filter') || 'all';
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      priceRows.forEach((row) => {
+        const cat = row.getAttribute('data-price-cat');
+        row.hidden = selected !== 'all' && cat !== selected;
+      });
+    });
+  });
+
   // Privacy-first map loader: loads OpenStreetMap iframe only on explicit user click or embeds consent.
   const mapContainer = document.querySelector('[data-map-container]') as HTMLElement | null;
   const mapPlaceholder = document.querySelector('[data-map-placeholder]') as HTMLElement | null;
@@ -725,39 +786,49 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 <style>
   /* Hero */
   .hero {
-    padding-block: 44px 56px;
+    padding-block: 24px 40px;
     border-top: none;
   }
 
   @media (min-width: 960px) {
     .hero {
-      padding-block: 64px 72px;
+      padding-block: 52px 64px;
     }
   }
 
   .hero__grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 22px;
     align-items: center;
+  }
+
+  @media (max-width: 959px) {
+    .hero__media {
+      order: -1;
+    }
+
+    .hero__frame {
+      aspect-ratio: 16 / 9;
+    }
   }
 
   @media (min-width: 960px) {
     .hero__grid {
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1fr 1.05fr;
       gap: 48px;
     }
   }
 
   .hero__status-row {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
 
   .hero__lead {
-    margin: 18px 0 28px;
-    font-size: 1.08rem;
+    margin: 14px 0 24px;
+    font-size: 1.06rem;
     color: var(--ink-on-dark-muted);
-    max-width: 560px;
+    max-width: 580px;
   }
 
   .hero__actions {
@@ -781,9 +852,9 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
   }
 
   .hero-facts {
-    margin: 40px 0 0;
+    margin: 28px 0 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1px;
     background-color: var(--border-dark);
     border: 1px solid var(--border-dark);
@@ -791,15 +862,22 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     overflow: hidden;
   }
 
-  @media (min-width: 820px) {
+  @media (min-width: 600px) {
     .hero-facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero-facts {
+      margin-top: 40px;
       grid-template-columns: repeat(4, 1fr);
     }
   }
 
   .hero-facts__item {
     background-color: var(--bg-dark-elevated);
-    padding: 16px 18px;
+    padding: 16px 20px;
   }
 
   .hero-facts__item dt {
@@ -817,6 +895,35 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     font-weight: 700;
     font-size: 1.02rem;
     color: var(--ink-on-dark);
+  }
+
+  .hero-facts__with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hero-facts__icon {
+    color: #34C77B;
+    flex-shrink: 0;
+  }
+
+  .hero-facts__review-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hero-facts__review-link:hover {
+    color: #E3564F;
+  }
+
+  .hero-facts__star {
+    color: #E5A93B;
+    flex-shrink: 0;
   }
 
   /* Tinted matte stone band */
@@ -921,13 +1028,43 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
   @media (min-width: 960px) {
     .pricing-layout {
-      grid-template-columns: 340px minmax(0, 1fr);
+      grid-template-columns: 380px minmax(0, 1fr);
       gap: 48px;
     }
   }
 
   .pricing-intro__cta {
     margin-top: 24px;
+  }
+
+  .price-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .price-filter-btn {
+    padding: 8px 14px;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    background-color: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .price-filter-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .price-filter-btn.is-active {
+    background-color: var(--bg-dark);
+    border-color: var(--bg-dark);
+    color: var(--ink-on-dark);
   }
 
   .price-table-wrap {
@@ -1126,7 +1263,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
   @media (min-width: 960px) {
     .quote-layout {
-      grid-template-columns: 380px minmax(0, 1fr);
+      grid-template-columns: 420px minmax(0, 1fr);
       gap: 48px;
     }
   }
@@ -1167,18 +1304,45 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     color: var(--ink);
   }
 
-  .quote-photo-card {
-    margin-top: 20px;
-    border: 1px solid var(--border-light);
+  .quote-warranty-card {
+    margin-top: 18px;
+    padding: 20px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
     border-radius: var(--radius-md);
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
   }
 
-  .quote-photo-card__img {
+  .quote-warranty-card__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .quote-warranty-card__icon {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .quote-warranty-card h3 {
+    font-size: 1.02rem;
+  }
+
+  .quote-warranty-card p {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .quote-warranty-card__link {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    justify-content: flex-start;
+  }
+
+  .quote-warranty-card__star {
+    color: #B57914;
+    flex-shrink: 0;
   }
 
   .quote-form-wrap {
