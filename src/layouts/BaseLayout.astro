@@ -75,6 +75,13 @@ const jsonLd = {
     BUSINESS.links.instagram,
     BUSINESS.links.inforegister,
   ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: BUSINESS.googleRating.score,
+    reviewCount: String(BUSINESS.googleRating.count),
+    bestRating: '5',
+    worstRating: '1',
+  },
 };
 
 const statusCopyJson = JSON.stringify(STATUS_COPY);

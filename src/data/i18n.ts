@@ -29,6 +29,13 @@ export interface GalleryItem {
   tag: string;
 }
 
+export interface ReviewItem {
+  author: string;
+  rating: number;
+  quote: string;
+  meta: string;
+}
+
 export interface SiteCopy {
   lang: Lang;
   htmlLang: string;
@@ -84,6 +91,7 @@ export interface SiteCopy {
       tires: string;
     };
     priceItems: PriceItem[];
+    pricingHighlights: { label: string; value: string }[];
     cardCta: string;
     rowQuoteLabel: string;
     askQuoteCta: string;
@@ -93,8 +101,11 @@ export interface SiteCopy {
     title: string;
     lead: string;
     steps: ProcessStep[];
-    trustPoints: { label: string; value: string }[];
-    inforegisterCta: string;
+    sinceBadge: string;
+    reviewsHeading: string;
+    reviewsSummary: string;
+    reviews: ReviewItem[];
+    reviewsCta: string;
   };
   gallery: {
     eyebrow: string;
@@ -178,6 +189,7 @@ export interface SiteCopy {
   };
   footer: {
     tagline: string;
+    sinceLabel: string;
     colWorkshop: string;
     colLinks: string;
     colLegal: string;
@@ -398,6 +410,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Plekkveljega rehvivahetus', price: '45 €', category: 'tires' },
         { service: 'Rataste vahetus', price: '30 €', category: 'tires' },
       ],
+      pricingHighlights: [
+        { label: 'Tallinnas alates', value: '2019' },
+        { label: 'Töötund (sis. 24% KM)', value: '42 €/h' },
+        { label: 'Tööde ja uute varuosade garantii', value: '2 aastat (VÕS)' },
+        { label: 'Lisatööd', value: 'Alati eelneval kokkuleppel' },
+      ],
       cardCta: 'Küsi pakkumist',
       rowQuoteLabel: 'Küsi hinda',
       askQuoteCta: 'Küsi täpset pakkumist oma autole',
@@ -432,13 +450,25 @@ export const COPY: Record<Lang, SiteCopy> = {
             'Anname sõiduki üle kokkulepitud ajal ning selgitame tehtud töid ja järgmisi hooldusvajadusi.',
         },
       ],
-      trustPoints: [
-        { label: 'Tegutsenud Tallinnas alates', value: '2019' },
-        { label: 'Registrikood', value: '14779056' },
-        { label: 'KMKR number', value: 'EE102179981' },
-        { label: 'Otsekontakt mehaanikuga', value: '5558 2611' },
+      sinceBadge: 'Tegutseb Tallinnas alates 2019',
+      reviewsHeading: 'Klientide hinnangud Google\'is',
+      reviewsSummary: '5.0 / 5 keskmine hinne (4 Google arvustust, kõik 5 tärni)',
+      reviews: [
+        {
+          author: 'Martin Täht',
+          rating: 5,
+          quote:
+            'Sai vahetatud kahemassiline hooratas koos sidurikomplektiga ja auto sõidab jälle muretult.',
+          meta: 'Google arvustus · 5/5',
+        },
+        {
+          author: 'Mark Loit',
+          rating: 5,
+          quote: 'Good shop, honest people, reasonable prices',
+          meta: 'Google arvustus (algtekst EN) · 5/5',
+        },
       ],
-      inforegisterCta: 'Vaata ettevõtte andmeid Inforegistris',
+      reviewsCta: 'Vaata kõiki arvustusi Google\'is',
     },
     gallery: {
       eyebrow: 'Reaalsed tööd töökojast',
@@ -567,6 +597,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     footer: {
       tagline: 'Usaldusväärne autoremont, diagnostika ja rehvivahetus Tallinnas alates 2019.',
+      sinceLabel: 'Alates',
       colWorkshop: 'Töökoda',
       colLinks: 'Navigatsioon',
       colLegal: 'Juriidiline ja privaatsus',
@@ -806,6 +837,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Steel wheel tire change', price: '45 €', category: 'tires' },
         { service: 'Complete wheel set swap', price: '30 €', category: 'tires' },
       ],
+      pricingHighlights: [
+        { label: 'Operating in Tallinn since', value: '2019' },
+        { label: 'Labor rate (incl. 24% VAT)', value: '42 €/h' },
+        { label: 'Work & new parts warranty', value: '2 Years (VÕS)' },
+        { label: 'Extra repairs', value: 'Always confirmed upfront' },
+      ],
       cardCta: 'Request quote',
       rowQuoteLabel: 'Quote',
       askQuoteCta: 'Request a quote for your vehicle',
@@ -840,13 +877,25 @@ export const COPY: Record<Lang, SiteCopy> = {
             'Pick up your vehicle on schedule with a clear summary of completed work and upcoming maintenance notes.',
         },
       ],
-      trustPoints: [
-        { label: 'Operating in Tallinn since', value: '2019' },
-        { label: 'Registry Code', value: '14779056' },
-        { label: 'VAT ID (KMKR)', value: 'EE102179981' },
-        { label: 'Direct mechanic line', value: '5558 2611' },
+      sinceBadge: 'Operating in Tallinn since 2019',
+      reviewsHeading: 'Verified Google Reviews',
+      reviewsSummary: '5.0 / 5 average rating (4 Google reviews, all 5 stars)',
+      reviews: [
+        {
+          author: 'Mark Loit',
+          rating: 5,
+          quote: 'Good shop, honest people, reasonable prices',
+          meta: 'Google review · 5/5',
+        },
+        {
+          author: 'Martin Täht',
+          rating: 5,
+          quote:
+            'Had the dual-mass flywheel and clutch kit replaced and the car drives smoothly again.',
+          meta: 'Google review (translated from ET) · 5/5',
+        },
       ],
-      inforegisterCta: 'Verify company profile on Inforegister',
+      reviewsCta: 'Read all reviews on Google',
     },
     gallery: {
       eyebrow: 'Real Workshop Photos',
@@ -975,6 +1024,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     footer: {
       tagline: 'Reliable auto repair, diagnostics, and tire service in Tallinn since 2019.',
+      sinceLabel: 'Since',
       colWorkshop: 'Workshop',
       colLinks: 'Navigation',
       colLegal: 'Legal & Privacy',
@@ -1214,6 +1264,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Шиномонтаж со стальными дисками', price: '45 €', category: 'tires' },
         { service: 'Перестановка колес в сборе', price: '30 €', category: 'tires' },
       ],
+      pricingHighlights: [
+        { label: 'Работаем в Таллинне с', value: '2019' },
+        { label: 'Нормо-час (вкл. 24% НСО)', value: '42 €/ч' },
+        { label: 'Гарантия на работы и запчасти', value: '2 года (VÕS)' },
+        { label: 'Дополнительные работы', value: 'Только по согласованию' },
+      ],
       cardCta: 'Узнать цену',
       rowQuoteLabel: 'Запрос',
       askQuoteCta: 'Узнать точную цену для вашего авто',
@@ -1248,13 +1304,25 @@ export const COPY: Record<Lang, SiteCopy> = {
             'Передаем автомобиль в согласованный срок с отчетом о выполненных работах и рекомендациями по обслуживанию.',
         },
       ],
-      trustPoints: [
-        { label: 'Работаем в Таллинне с', value: '2019' },
-        { label: 'Регистрационный код', value: '14779056' },
-        { label: 'Номер KMKR (VAT)', value: 'EE102179981' },
-        { label: 'Прямой номер мастера', value: '5558 2611' },
+      sinceBadge: 'Работаем в Таллинне с 2019 года',
+      reviewsHeading: 'Отзывы клиентов в Google',
+      reviewsSummary: '5.0 / 5 средняя оценка (4 отзыва в Google, все 5 звезд)',
+      reviews: [
+        {
+          author: 'Martin Täht',
+          rating: 5,
+          quote:
+            'Заменили двухмассовый маховик вместе с комплектом сцепления, и машина снова едет без проблем.',
+          meta: 'Отзыв Google (перевод с ET) · 5/5',
+        },
+        {
+          author: 'Mark Loit',
+          rating: 5,
+          quote: 'Good shop, honest people, reasonable prices',
+          meta: 'Отзыв Google (оригинал EN) · 5/5',
+        },
       ],
-      inforegisterCta: 'Проверить данные компании в Inforegister',
+      reviewsCta: 'Смотреть все отзывы в Google',
     },
     gallery: {
       eyebrow: 'Фотографии из мастерской',
@@ -1383,6 +1451,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     footer: {
       tagline: 'Надежный авторемонт, диагностика и шиномонтаж в Таллинне с 2019 года.',
+      sinceLabel: 'С',
       colWorkshop: 'Мастерская',
       colLinks: 'Навигация',
       colLegal: 'Правовая информация',
