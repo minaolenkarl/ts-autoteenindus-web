@@ -73,8 +73,12 @@ function switchLangHref(target: Lang): string {
         data-label-open={t.nav.menuOpen}
         data-label-close={t.nav.menuClose}
       >
-        <Icon name="menu" size={22} class="menu-toggle__open" />
-        <Icon name="close" size={22} class="menu-toggle__close" />
+        <span class="menu-toggle__open" aria-hidden="true">
+          <Icon name="menu" size={20} />
+        </span>
+        <span class="menu-toggle__close" aria-hidden="true">
+          <Icon name="close" size={20} />
+        </span>
       </button>
     </div>
   </div>
@@ -273,12 +277,45 @@ function switchLangHref(target: Lang): string {
     color: var(--accent-ink);
   }
 
-  @media (max-width: 479px) {
+  @media (max-width: 520px) {
+    .site-header__inner {
+      gap: 8px;
+      min-height: 62px;
+    }
+
     .brand__name {
       display: none;
     }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+    }
+
+    .header-actions {
+      gap: 6px;
+    }
+
+    .header-phone {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      gap: 4px;
+    }
+
     .header-phone__label {
       display: none;
+    }
+
+    .lang-switch__link {
+      min-width: 28px;
+      padding: 6px 6px;
+      font-size: 0.72rem;
+    }
+
+    .menu-toggle {
+      width: 36px;
+      height: 36px;
     }
   }
 
@@ -295,6 +332,13 @@ function switchLangHref(target: Lang): string {
     cursor: pointer;
   }
 
+  .menu-toggle__open,
+  .menu-toggle__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .menu-toggle[aria-expanded='true'] .menu-toggle__open {
     display: none;
   }
@@ -307,6 +351,8 @@ function switchLangHref(target: Lang): string {
     background-color: var(--bg-dark-elevated);
     border-top: 1px solid var(--border-dark);
     padding-block: 20px 24px;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
   }
 
   .mobile-drawer__inner {

@@ -118,61 +118,6 @@ const statusCopyJson = JSON.stringify(STATUS_COPY);
     <Footer lang={lang} currentLegalSlug={currentLegalSlug} />
     <CookieConsent lang={lang} />
 
-    <script>
-      import { getWorkshopStatus, type WorkshopState } from '../lib/hours';
-
-      // Mobile navigation drawer
-      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-      const drawer = document.getElementById('mobile-drawer');
-      if (toggle && drawer) {
-        const setOpen = (open: boolean) => {
-          toggle.setAttribute('aria-expanded', String(open));
-          const label = open
-            ? toggle.getAttribute('data-label-close')
-            : toggle.getAttribute('data-label-open');
-          if (label) toggle.setAttribute('aria-label', label);
-          drawer.hidden = !open;
-        };
-        toggle.addEventListener('click', () => {
-          const expanded = toggle.getAttribute('aria-expanded') === 'true';
-          setOpen(!expanded);
-        });
-        drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
-          link.addEventListener('click', () => setOpen(false));
-        });
-      }
-
-      // Self-updating Europe/Tallinn open/closed status ticker (handles EET/EEST DST)
-      type CopyEntry = {
-        openBadge: string;
-        closedBadge: string;
-        detail: Record<WorkshopState, string>;
-      };
-      const rawCopy = document.body.getAttribute('data-status-copy');
-      const copyMap = (rawCopy ? JSON.parse(rawCopy) : {}) as Record<string, CopyEntry>;
-
-      function refreshStatusNodes() {
-        const status = getWorkshopStatus(new Date());
-        document.querySelectorAll('[data-live-status]').forEach((el) => {
-          const lang = el.getAttribute('data-lang') || 'et';
-          const variant = el.getAttribute('data-variant') || 'compact';
-          const copy = copyMap[lang] || copyMap.et;
-          if (!copy) return;
-          el.setAttribute('data-open', String(status.isOpen));
-          const textEl = el.querySelector('[data-live-status-text]');
-          if (textEl) {
-            textEl.textContent =
-              variant === 'compact'
-                ? status.isOpen
-                  ? `${copy.openBadge} · 09:00-18:00`
-                  : copy.closedBadge
-                : copy.detail[status.state];
-          }
-        });
-      }
-
-      refreshStatusNodes();
-      window.setInterval(refreshStatusNodes, 30000);
-    </script>
+    <script src="../scripts/main.ts"></script>
   </body>
 </html>

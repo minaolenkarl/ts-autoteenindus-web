@@ -542,7 +542,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         resetBtn: 'Saada uus päring',
       },
       mobileBar: {
-        call: 'Helista 5558 2611',
+        call: '5558 2611',
         quote: 'Hinnapäring',
       },
     },
@@ -950,7 +950,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         resetBtn: 'Send another request',
       },
       mobileBar: {
-        call: 'Call 5558 2611',
+        call: '5558 2611',
         quote: 'Free Quote',
       },
     },
@@ -1358,7 +1358,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         resetBtn: 'Отправить новый запрос',
       },
       mobileBar: {
-        call: 'Позвонить 5558 2611',
+        call: '5558 2611',
         quote: 'Расчет цены',
       },
     },

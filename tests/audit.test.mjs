@@ -64,3 +64,19 @@ test('Zero "It is not X, it is Y" cliché phrasing', () => {
     assert.equal(clicheRe.test(text), false, `Found cliché pattern in ${file}`);
   }
 });
+
+test('Built HTML has zero inline module scripts (strict CSP compatibility)', () => {
+  const indexHtml = path.join(process.cwd(), 'dist', 'index.html');
+  if (!fs.existsSync(indexHtml)) return;
+  const html = fs.readFileSync(indexHtml, 'utf8');
+  assert.equal(
+    /<script\s+type="module"\s*>/i.test(html),
+    false,
+    'Found inline <script type="module"> in dist/index.html; strict CSP script-src self will block it'
+  );
+  assert.equal(
+    /<script\s+type="module"\s+src="\/_astro\/[^"]+\.js"/i.test(html),
+    true,
+    'Expected external bundled module script in dist/index.html'
+  );
+});

@@ -7,6 +7,11 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',
