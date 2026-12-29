@@ -226,7 +226,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '1. Broneeringu tühistamine ja muutmine',
           paragraphs: [
-            'Kui Sa ei saa kokkulepitud ajal tulla, palume sellest teada anda vähemalt 24 tundi ette telefonil 5558 2611 või e-postil tsautoteenindus@gmail.com.',
+            'Kui Sa ei saa kokkulepitud ajal tulla, palume sellest teada anda vähemalt 24 tundi ette telefonil +372 5558 2611 või e-postil tsautoteenindus@gmail.com.',
             'Õigeaegne tühistamine või uue aja kokkuleppimine on tasuta.',
           ],
         },
@@ -538,7 +538,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '1. Workshop Booking Cancellations',
           paragraphs: [
-            'If you need to reschedule or cancel a workshop appointment, please notify us at least 24 hours in advance by calling 5558 2611 or emailing tsautoteenindus@gmail.com.',
+            'If you need to reschedule or cancel a workshop appointment, please notify us at least 24 hours in advance by calling +372 5558 2611 or emailing tsautoteenindus@gmail.com.',
             'Timely cancellations and rescheduling carry no fee.',
           ],
         },
@@ -846,7 +846,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '1. Отмена и перенос записи',
           paragraphs: [
-            'Если вы не можете приехать в назначенное время, сообщите нам минимум за 24 часа по телефону 5558 2611 или на почту tsautoteenindus@gmail.com.',
+            'Если вы не можете приехать в назначенное время, сообщите нам минимум за 24 часа по телефону +372 5558 2611 или на почту tsautoteenindus@gmail.com.',
             'Своевременная отмена или перенос записи бесплатны.',
           ],
         },

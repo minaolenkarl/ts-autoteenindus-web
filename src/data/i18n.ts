@@ -33,6 +33,7 @@ export interface ReviewItem {
   author: string;
   rating: number;
   quote: string;
+  translation?: string;
   meta: string;
 }
 
@@ -66,10 +67,10 @@ export interface SiteCopy {
     secondaryCta: string;
     factLocationLabel: string;
     factLocationValue: string;
+    factSinceLabel: string;
+    factSinceValue: string;
     factWarrantyLabel: string;
     factWarrantyValue: string;
-    factRateLabel: string;
-    factRateValue: string;
     factReviewsLabel: string;
     factReviewsCta: string;
     photoAlt: string;
@@ -111,6 +112,8 @@ export interface SiteCopy {
     eyebrow: string;
     title: string;
     lead: string;
+    lightboxClose: string;
+    lightboxHint: string;
     items: GalleryItem[];
   };
   quote: {
@@ -186,6 +189,7 @@ export interface SiteCopy {
     mapLoadBtn: string;
     mapOpenOsm: string;
     mapOpenGoogle: string;
+    mapOpenWaze: string;
   };
   footer: {
     tagline: string;
@@ -249,21 +253,21 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Keelevalik',
     },
     hero: {
-      headline: 'Aus autoremont ja diagnostika Pärnu maanteel. Töötund 42 €.',
+      headline: 'Aus autoremont ja diagnostika Pärnu maanteel Tallinnas',
       subheadline:
-        'Teostame sõiduautode hooldus- ja remonditöid rehvivahetusest kuni mootori- ja käigukastiremondini. Otse suhtlus mehaanikuga, selged hinnad ja täpne töö.',
+        'Õlivahetus, pidurid, diagnostika, kliima, veermik, rehvid ja suuremahulised mootoritööd. Suhtled otse mehaanikuga ja tead hinda enne töö algust.',
       primaryCta: 'Küsi tasuta hinnapakkumist',
-      secondaryCta: 'Helista 5558 2611',
+      secondaryCta: 'Helista +372 5558 2611',
       factLocationLabel: 'Töökoda',
       factLocationValue: 'Pärnu mnt 148, Tallinn',
+      factSinceLabel: 'Tegutseb Tallinnas alates',
+      factSinceValue: '2019',
       factWarrantyLabel: 'Tööde ja varuosade garantii',
       factWarrantyValue: '2 aastat (VÕS)',
-      factRateLabel: 'Töötund',
-      factRateValue: '42 €/h (sis. KM)',
       factReviewsLabel: 'Google arvustused',
       factReviewsCta: '5.0 / 5 Google arvustused',
       photoAlt:
-        'Must Ford Mustang GT kabriolett pargitud TS Autoteenindus töökoja ees aadressil Pärnu maantee 148, Tallinn',
+        'TS Autoteenindus töökoja sissepääs ja valgustatud silt aadressil Pärnu maantee 148, Tallinn',
     },
     services: {
       eyebrow: 'Teenused',
@@ -429,7 +433,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           number: '01',
           title: 'Saada tasuta hinnapäring',
           description:
-            'Kirjelda muret või soovitud hooldust vormi kaudu või helista otse numbril 5558 2611. Registreerimisnumber aitab varuosad kohe täpselt leida.',
+            'Kirjelda muret või soovitud hooldust vormi kaudu või helista otse numbril +372 5558 2611. Registreerimisnumber aitab varuosad kohe täpselt leida.',
         },
         {
           number: '02',
@@ -465,6 +469,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           author: 'Mark Loit',
           rating: 5,
           quote: 'Good shop, honest people, reasonable prices',
+          translation: 'Hea töökoda, ausad inimesed, mõistlikud hinnad',
           meta: 'Google arvustus (algtekst EN) · 5/5',
         },
       ],
@@ -472,8 +477,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     gallery: {
       eyebrow: 'Reaalsed tööd töökojast',
-      title: 'Vaade meie igapäevasele tööle',
-      lead: 'Kõik fotod on tehtud TS Autoteeninduse töökojas Pärnu maantee 148 aadressil.',
+      title: 'Tehtud tööd Pärnu mnt 148 töökojas',
+      lead: 'Kõik fotod on tehtud TS Autoteeninduse töökojas Pärnu maantee 148 aadressil. Suurendamiseks klõpsa fotol.',
+      lightboxClose: 'Sulge eelvaade',
+      lightboxHint: 'Ava suuremalt',
       items: [
         {
           id: 'engines',
@@ -561,18 +568,18 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleOrReg: 'Palun sisesta auto mark ja mudel või registreerimisnumber / VIN.',
         message: 'Palun kirjelda soovitud tööd või probleemi (vähemalt 10 tähemärki).',
         privacy: 'Päringu saatmiseks tuleb kinnitada privaatsuspoliitikaga tutvumine.',
-        generic: 'Päringu saatmine ebaõnnestus. Palun kontrolli välju või helista 5558 2611.',
+        generic: 'Päringu saatmine ebaõnnestus. Palun kontrolli välju või helista +372 5558 2611.',
         network: 'Ühendus serveriga katkes. Palun proovi uuesti või saada päring e-postiga.',
       },
       success: {
         title: 'Hinnapäring on kätte saadud',
         body: 'Aitäh! Võtame Sinuga ühendust tööpäevadel kell 09:00-18:00.',
-        fallbackNote: 'Kiirema küsimuse korral helista julgelt numbril 5558 2611.',
+        fallbackNote: 'Kiirema küsimuse korral helista julgelt numbril +372 5558 2611.',
         mailtoFallbackBtn: 'Saada koopia otse e-posti rakendusega',
         resetBtn: 'Saada uus päring',
       },
       mobileBar: {
-        call: '5558 2611',
+        call: '+372 5558 2611',
         quote: 'Hinnapäring',
       },
     },
@@ -594,6 +601,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       mapLoadBtn: 'Laadi kaart',
       mapOpenOsm: 'Ava OpenStreetMapis',
       mapOpenGoogle: 'Ava Google Mapsis',
+      mapOpenWaze: 'Ava Waze\'is',
     },
     footer: {
       tagline: 'Usaldusväärne autoremont, diagnostika ja rehvivahetus Tallinnas alates 2019.',
@@ -676,21 +684,21 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Language selector',
     },
     hero: {
-      headline: 'Straightforward auto repair and diagnostics on Pärnu mnt. 42 €/h rate.',
+      headline: 'Straightforward auto repair and diagnostics on Pärnu mnt, Tallinn',
       subheadline:
-        'We handle passenger car servicing from seasonal tire changes to full engine and gearbox rebuilds. Direct communication with the mechanic, clear pricing, and precise work.',
+        'Oil service, brakes, diagnostics, AC, suspension, tires, and major engine rebuilds. Direct mechanic communication and clear pricing before work begins.',
       primaryCta: 'Request Free Quote',
-      secondaryCta: 'Call 5558 2611',
+      secondaryCta: 'Call +372 5558 2611',
       factLocationLabel: 'Workshop',
       factLocationValue: 'Pärnu mnt 148, Tallinn',
+      factSinceLabel: 'Operating in Tallinn since',
+      factSinceValue: '2019',
       factWarrantyLabel: 'Work & Parts Warranty',
       factWarrantyValue: '2 Years (Estonian Law)',
-      factRateLabel: 'Labor Rate',
-      factRateValue: '42 €/h (incl. VAT)',
       factReviewsLabel: 'Google Reviews',
       factReviewsCta: '5.0 / 5 on Google',
       photoAlt:
-        'Black Ford Mustang GT convertible parked outside the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn',
+        'Illuminated TS Autoteenindus workshop entrance and signage at Pärnu maantee 148, Tallinn',
     },
     services: {
       eyebrow: 'Services',
@@ -856,7 +864,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           number: '01',
           title: 'Request a free quote',
           description:
-            'Send your vehicle details via the form or call 5558 2611 directly. Including your registration plate or VIN speeds up parts pricing.',
+            'Send your vehicle details via the form or call +372 5558 2611 directly. Including your registration plate or VIN speeds up parts pricing.',
         },
         {
           number: '02',
@@ -891,16 +899,20 @@ export const COPY: Record<Lang, SiteCopy> = {
           author: 'Martin Täht',
           rating: 5,
           quote:
+            'Sai vahetatud kahemassiline hooratas koos sidurikomplektiga ja auto sõidab jälle muretult.',
+          translation:
             'Had the dual-mass flywheel and clutch kit replaced and the car drives smoothly again.',
-          meta: 'Google review (translated from ET) · 5/5',
+          meta: 'Google review (original ET) · 5/5',
         },
       ],
       reviewsCta: 'Read all reviews on Google',
     },
     gallery: {
       eyebrow: 'Real Workshop Photos',
-      title: 'Inside our daily work',
-      lead: 'All photographs were taken at the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn.',
+      title: 'Recent work at Pärnu mnt 148',
+      lead: 'All photographs were taken at the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn. Click any photo to zoom.',
+      lightboxClose: 'Close preview',
+      lightboxHint: 'View full size',
       items: [
         {
           id: 'engines',
@@ -988,18 +1000,18 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleOrReg: 'Please enter either your vehicle make/model or registration plate / VIN.',
         message: 'Please describe the requested work or issue (at least 10 characters).',
         privacy: 'You must acknowledge the Privacy Policy before submitting.',
-        generic: 'Could not submit your request. Please check the fields or call 5558 2611.',
+        generic: 'Could not submit your request. Please check the fields or call +372 5558 2611.',
         network: 'Connection error. Please try again or send via your email app below.',
       },
       success: {
         title: 'Quote request received',
         body: 'Thank you. We will get back to you during working hours (Mon-Fri 09:00-18:00).',
-        fallbackNote: 'For urgent repairs, call us directly at 5558 2611.',
+        fallbackNote: 'For urgent repairs, call us directly at +372 5558 2611.',
         mailtoFallbackBtn: 'Open pre-filled email in your mail app',
         resetBtn: 'Send another request',
       },
       mobileBar: {
-        call: '5558 2611',
+        call: '+372 5558 2611',
         quote: 'Free Quote',
       },
     },
@@ -1021,6 +1033,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       mapLoadBtn: 'Load Map',
       mapOpenOsm: 'Open in OpenStreetMap',
       mapOpenGoogle: 'Open in Google Maps',
+      mapOpenWaze: 'Open in Waze',
     },
     footer: {
       tagline: 'Reliable auto repair, diagnostics, and tire service in Tallinn since 2019.',
@@ -1103,21 +1116,21 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Выбор языка',
     },
     hero: {
-      headline: 'Честный авторемонт и диагностика на Pärnu mnt. Нормо-час 42 €.',
+      headline: 'Честный авторемонт и диагностика на Pärnu mnt в Таллинне',
       subheadline:
-        'Выполняем полный спектр работ для легковых автомобилей: от сезонного шиномонтажа до капитального ремонта двигателя и коробки передач. Прямое общение с механиком и понятные цены.',
+        'Замена масла, тормоза, диагностика, кондиционер, ходовая, шиномонтаж и крупный ремонт двигателя. Прямое общение с механиком и ясная цена до начала работ.',
       primaryCta: 'Запросить бесплатный расчет',
-      secondaryCta: 'Позвонить 5558 2611',
+      secondaryCta: 'Позвонить +372 5558 2611',
       factLocationLabel: 'Адрес сервиса',
       factLocationValue: 'Pärnu mnt 148, Таллинн',
+      factSinceLabel: 'Работаем в Таллинне с',
+      factSinceValue: '2019',
       factWarrantyLabel: 'Гарантия на работы и запчасти',
       factWarrantyValue: '2 года (по VÕS)',
-      factRateLabel: 'Нормо-час',
-      factRateValue: '42 €/ч (с НСО)',
       factReviewsLabel: 'Отзывы в Google',
       factReviewsCta: '5.0 / 5 в Google',
       photoAlt:
-        'Черный кабриолет Ford Mustang GT припаркован перед автосервисом TS Autoteenindus по адресу Pärnu maantee 148, Таллинн',
+        'Вход в автосервис TS Autoteenindus с подсвеченной вывеской по адресу Pärnu maantee 148, Таллинн',
     },
     services: {
       eyebrow: 'Услуги',
@@ -1283,7 +1296,7 @@ export const COPY: Record<Lang, SiteCopy> = {
           number: '01',
           title: 'Запросите бесплатный расчет',
           description:
-            'Опишите задачу через форму на сайте или позвоните по номеру 5558 2611. Госномер или VIN ускорят подбор запчастей.',
+            'Опишите задачу через форму на сайте или позвоните по номеру +372 5558 2611. Госномер или VIN ускорят подбор запчастей.',
         },
         {
           number: '02',
@@ -1312,13 +1325,16 @@ export const COPY: Record<Lang, SiteCopy> = {
           author: 'Martin Täht',
           rating: 5,
           quote:
+            'Sai vahetatud kahemassiline hooratas koos sidurikomplektiga ja auto sõidab jälle muretult.',
+          translation:
             'Заменили двухмассовый маховик вместе с комплектом сцепления, и машина снова едет без проблем.',
-          meta: 'Отзыв Google (перевод с ET) · 5/5',
+          meta: 'Отзыв Google (оригинал ET) · 5/5',
         },
         {
           author: 'Mark Loit',
           rating: 5,
           quote: 'Good shop, honest people, reasonable prices',
+          translation: 'Хороший сервис, честные люди, разумные цены',
           meta: 'Отзыв Google (оригинал EN) · 5/5',
         },
       ],
@@ -1326,8 +1342,10 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     gallery: {
       eyebrow: 'Фотографии из мастерской',
-      title: 'Наша повседневная работа',
-      lead: 'Все фотографии сделаны в автосервисе TS Autoteenindus по адресу Pärnu maantee 148 в Таллинне.',
+      title: 'Выполненные работы на Pärnu mnt 148',
+      lead: 'Все фотографии сделаны в автосервисе TS Autoteenindus по адресу Pärnu maantee 148 в Таллинне. Нажмите на фото для увеличения.',
+      lightboxClose: 'Закрыть просмотр',
+      lightboxHint: 'Увеличить фото',
       items: [
         {
           id: 'engines',
@@ -1415,18 +1433,18 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleOrReg: 'Укажите марку и модель автомобиля или госномер / VIN.',
         message: 'Пожалуйста, опишите проблему или нужную работу (минимум 10 символов).',
         privacy: 'Для отправки запроса подтвердите ознакомление с политикой конфиденциальности.',
-        generic: 'Не удалось отправить запрос. Проверьте поля или позвоните 5558 2611.',
+        generic: 'Не удалось отправить запрос. Проверьте поля или позвоните +372 5558 2611.',
         network: 'Ошибка соединения. Попробуйте снова или отправьте через почтовую программу.',
       },
       success: {
         title: 'Запрос получен',
         body: 'Спасибо! Мы свяжемся с вами в рабочие дни с 09:00 до 18:00.',
-        fallbackNote: 'По срочным вопросам звоните напрямую: 5558 2611.',
+        fallbackNote: 'По срочным вопросам звоните напрямую: +372 5558 2611.',
         mailtoFallbackBtn: 'Отправить копию через почтовую программу',
         resetBtn: 'Отправить новый запрос',
       },
       mobileBar: {
-        call: '5558 2611',
+        call: '+372 5558 2611',
         quote: 'Расчет цены',
       },
     },
@@ -1448,6 +1466,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       mapLoadBtn: 'Загрузить карту',
       mapOpenOsm: 'Открыть в OpenStreetMap',
       mapOpenGoogle: 'Открыть в Google Maps',
+      mapOpenWaze: 'Открыть в Waze',
     },
     footer: {
       tagline: 'Надежный авторемонт, диагностика и шиномонтаж в Таллинне с 2019 года.',

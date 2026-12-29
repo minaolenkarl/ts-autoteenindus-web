@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import heroPhoto from '../assets/photos/hero-mustang-workshop.jpg';
+import heroPhoto from '../assets/photos/hero-workshop-exterior.jpg';
 import enginesPhoto from '../assets/photos/engines-hoist-yard.jpg';
 import undercarriagePhoto from '../assets/photos/undercarriage-exhaust-lift.jpg';
 import evBatteryPhoto from '../assets/photos/tsauto-ev-battery.jpg';
@@ -100,8 +100,8 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <dd>{t.hero.factLocationValue}</dd>
       </div>
       <div class="hero-facts__item">
-        <dt>{t.hero.factRateLabel}</dt>
-        <dd>{t.hero.factRateValue}</dd>
+        <dt>{t.hero.factSinceLabel}</dt>
+        <dd>{t.hero.factSinceValue}</dd>
       </div>
       <div class="hero-facts__item">
         <dt>{t.hero.factWarrantyLabel}</dt>
@@ -304,6 +304,9 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               ))}
             </div>
             <p class="review-card__quote">&ldquo;{rev.quote}&rdquo;</p>
+            {rev.translation && (
+              <p class="review-card__translation">{rev.translation}</p>
+            )}
             <footer class="review-card__footer">
               <cite class="review-card__author">{rev.author}</cite>
               <span class="review-card__meta">{rev.meta}</span>
@@ -326,17 +329,26 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
     <div class="gallery-masonry">
       <figure class="gallery-card gallery-card--feature">
-        <div class="gallery-card__media">
-          <Picture
-            src={photoMap[galleryWide.id]}
-            formats={['avif', 'webp']}
-            widths={[640, 1200]}
-            sizes="(max-width: 860px) 100vw, 1360px"
-            alt={galleryWide.alt}
-            loading="lazy"
-            class="gallery-card__img"
-          />
-        </div>
+        <button
+          type="button"
+          class="gallery-card__trigger"
+          data-lightbox-trigger
+          data-lightbox-tag={galleryWide.tag}
+          data-lightbox-caption={galleryWide.caption}
+          aria-label={`${t.gallery.lightboxHint}: ${galleryWide.caption}`}
+        >
+          <div class="gallery-card__media">
+            <Picture
+              src={photoMap[galleryWide.id]}
+              formats={['avif', 'webp']}
+              widths={[640, 1200]}
+              sizes="(max-width: 860px) 100vw, 1500px"
+              alt={galleryWide.alt}
+              loading="lazy"
+              class="gallery-card__img"
+            />
+          </div>
+        </button>
         <figcaption class="gallery-card__cap">
           <span class="gallery-card__tag">{galleryWide.tag}</span>
           <p>{galleryWide.caption}</p>
@@ -347,17 +359,26 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <div class="gallery-col">
           {galleryLeftCol.map((item) => (
             <figure class="gallery-card">
-              <div class="gallery-card__media">
-                <Picture
-                  src={photoMap[item.id]}
-                  formats={['avif', 'webp']}
-                  widths={[480, 960]}
-                  sizes="(max-width: 860px) 100vw, 48vw"
-                  alt={item.alt}
-                  loading="lazy"
-                  class="gallery-card__img"
-                />
-              </div>
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                data-lightbox-trigger
+                data-lightbox-tag={item.tag}
+                data-lightbox-caption={item.caption}
+                aria-label={`${t.gallery.lightboxHint}: ${item.caption}`}
+              >
+                <div class="gallery-card__media">
+                  <Picture
+                    src={photoMap[item.id]}
+                    formats={['avif', 'webp']}
+                    widths={[480, 960]}
+                    sizes="(max-width: 860px) 100vw, 48vw"
+                    alt={item.alt}
+                    loading="lazy"
+                    class="gallery-card__img"
+                  />
+                </div>
+              </button>
               <figcaption class="gallery-card__cap">
                 <span class="gallery-card__tag">{item.tag}</span>
                 <p>{item.caption}</p>
@@ -369,17 +390,26 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <div class="gallery-col">
           {galleryRightCol.map((item) => (
             <figure class="gallery-card">
-              <div class="gallery-card__media">
-                <Picture
-                  src={photoMap[item.id]}
-                  formats={['avif', 'webp']}
-                  widths={[480, 960]}
-                  sizes="(max-width: 860px) 100vw, 48vw"
-                  alt={item.alt}
-                  loading="lazy"
-                  class="gallery-card__img"
-                />
-              </div>
+              <button
+                type="button"
+                class="gallery-card__trigger"
+                data-lightbox-trigger
+                data-lightbox-tag={item.tag}
+                data-lightbox-caption={item.caption}
+                aria-label={`${t.gallery.lightboxHint}: ${item.caption}`}
+              >
+                <div class="gallery-card__media">
+                  <Picture
+                    src={photoMap[item.id]}
+                    formats={['avif', 'webp']}
+                    widths={[480, 960]}
+                    sizes="(max-width: 860px) 100vw, 48vw"
+                    alt={item.alt}
+                    loading="lazy"
+                    class="gallery-card__img"
+                  />
+                </div>
+              </button>
               <figcaption class="gallery-card__cap">
                 <span class="gallery-card__tag">{item.tag}</span>
                 <p>{item.caption}</p>
@@ -389,6 +419,26 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </div>
       </div>
     </div>
+
+    <dialog id="gallery-lightbox" class="lightbox" aria-label={t.gallery.title}>
+      <div class="lightbox__surface">
+        <div class="lightbox__bar">
+          <span class="lightbox__tag" data-lightbox-dialog-tag></span>
+          <button
+            type="button"
+            class="lightbox__close"
+            data-lightbox-close
+            aria-label={t.gallery.lightboxClose}
+          >
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+        <div class="lightbox__img-wrap">
+          <img src="" alt="" class="lightbox__img" data-lightbox-dialog-img />
+        </div>
+        <p class="lightbox__caption" data-lightbox-dialog-caption></p>
+      </div>
+    </dialog>
   </div>
 </section>
 
@@ -463,6 +513,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               name="name"
               type="text"
               required
+              maxlength="120"
               autocomplete="name"
               placeholder={t.quote.fields.namePlaceholder}
               aria-describedby="q-name-err"
@@ -477,6 +528,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               name="phone"
               type="tel"
               required
+              maxlength="30"
               autocomplete="tel"
               placeholder={t.quote.fields.phonePlaceholder}
               aria-describedby="q-phone-err"
@@ -493,6 +545,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               name="email"
               type="email"
               required
+              maxlength="160"
               autocomplete="email"
               placeholder={t.quote.fields.emailPlaceholder}
               aria-describedby="q-email-err"
@@ -517,7 +570,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               id="q-reg"
               name="regOrVin"
               type="text"
-              maxlength="20"
+              maxlength="25"
               placeholder={t.quote.fields.regOrVinPlaceholder}
               aria-describedby="q-reg-hint q-vehicle-err"
             />
@@ -530,6 +583,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               id="q-vehicle"
               name="vehicleMakeModel"
               type="text"
+              maxlength="120"
               placeholder={t.quote.fields.vehicleMakeModelPlaceholder}
               aria-describedby="q-vehicle-err"
             />
@@ -556,6 +610,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
             name="message"
             rows="4"
             required
+            maxlength="3000"
             placeholder={t.quote.fields.messagePlaceholder}
             aria-describedby="q-message-err"
           ></textarea>
@@ -587,9 +642,13 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
           </div>
         </div>
 
-        {turnstileSiteKey && (
-          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
-        )}
+        <div
+          id="turnstile-slot"
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-theme="light"
+          hidden={!turnstileSiteKey}
+        ></div>
 
         <div id="q-form-error" class="form-banner form-banner--error" role="alert" hidden>
           <span data-error-text></span>
@@ -662,7 +721,6 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
           </span>
           <p class="contact-block__val">
             <a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a>
-            <span class="contact-block__sub-inline"> ({BUSINESS.phone.international})</span>
           </p>
         </div>
 
@@ -721,6 +779,15 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
                 class="btn btn--secondary btn--sm"
               >
                 <span>{t.contact.mapOpenGoogle}</span>
+                <Icon name="external" size={14} />
+              </a>
+              <a
+                href={BUSINESS.links.waze}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                <span>{t.contact.mapOpenWaze}</span>
                 <Icon name="external" size={14} />
               </a>
             </div>
@@ -845,10 +912,17 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     background-color: var(--bg-dark-elevated);
   }
 
+  .hero__frame :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .hero__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 45%;
   }
 
   .hero-facts {
@@ -1427,6 +1501,14 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     color: var(--ink-on-dark);
   }
 
+  .review-card__translation {
+    margin: -6px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--ink-on-dark-muted);
+    font-style: italic;
+  }
+
   .review-card__footer {
     margin-top: auto;
     padding-top: 12px;
@@ -1487,6 +1569,20 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     flex-direction: column;
   }
 
+  .gallery-card__trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    text-align: left;
+  }
+
+  .gallery-card__trigger:hover .gallery-card__img {
+    opacity: 0.94;
+  }
+
   .gallery-card__media {
     background-color: var(--bg-dark);
     overflow: hidden;
@@ -1501,6 +1597,92 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     width: 100%;
     height: auto;
     display: block;
+    transition: opacity 140ms ease;
+  }
+
+  /* Native <dialog> lightbox */
+  .lightbox {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: min(1120px, 94vw);
+    max-height: 92dvh;
+    width: fit-content;
+    margin: auto;
+    overflow: visible;
+  }
+
+  .lightbox::backdrop {
+    background-color: rgba(20, 22, 25, 0.86);
+  }
+
+  .lightbox__surface {
+    background-color: var(--bg-dark-elevated);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 92dvh;
+  }
+
+  .lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .lightbox__tag {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #E3564F;
+  }
+
+  .lightbox__close {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark-soft);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .lightbox__close:hover {
+    border-color: var(--ink-on-dark);
+  }
+
+  .lightbox__img-wrap {
+    background-color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+
+  .lightbox__img {
+    max-width: 100%;
+    max-height: 74dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .lightbox__caption {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: var(--ink-on-dark-muted);
+    border-top: 1px solid var(--border-dark);
   }
 
   .gallery-card__cap {
@@ -1540,6 +1722,11 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     .quote-layout {
       grid-template-columns: 420px minmax(0, 1fr);
       gap: 48px;
+    }
+
+    .quote-aside {
+      position: sticky;
+      top: 92px;
     }
   }
 

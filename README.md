@@ -34,17 +34,23 @@ npm test
    - **Deploy command:** `npx wrangler deploy`
 4. Deploy. `wrangler.toml` serves static files from `dist/` via Workers Static Assets (including `public/_headers` and `public/_redirects`) and routes `/api/quote` to `src/worker.ts`.
 
-## Quote Form Environment Variables
+## Quote Form Environment Variables & Security
 
-Configure these in **Cloudflare Pages -> Settings -> Environment Variables** (Production and Preview):
+Configure these in **Cloudflare Workers -> Settings -> Variables and Secrets**:
 
 | Variable | Required | Description |
 | --- | --- | --- |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Required (prod) | Cloudflare Turnstile site key (injected dynamically by `src/worker.ts` across `/`, `/en/`, `/ru/`) |
+| `TURNSTILE_SECRET_KEY` | Required (prod) | Cloudflare Turnstile secret key verified server-side with `CF-Connecting-IP` and hostname check (fails closed in production) |
+| `RESEND_API_KEY` | Recommended | Resend API key for live email delivery to `tsautoteenindus@gmail.com` |
 | `QUOTE_TO_EMAIL` | Optional | Recipient email (defaults to `tsautoteenindus@gmail.com`) |
 | `QUOTE_FROM_EMAIL` | Optional | Verified sender address (defaults to `no-reply@tsauto.ee`) |
-| `RESEND_API_KEY` | Recommended | Resend API key for email delivery. If unset, submissions are validated and logged without crashing. |
-| `PUBLIC_TURNSTILE_SITE_KEY` | Optional | Cloudflare Turnstile site key rendered in the quote form |
-| `TURNSTILE_SECRET_KEY` | Optional | Cloudflare Turnstile secret verified server-side in `functions/api/quote.ts` |
+
+### Production vs Staging (`workers.dev`)
+
+- Production (`wrangler.toml`) sets `workers_dev = false` so traffic must go through `www.tsauto.ee` / `tsauto.ee` custom domains (enforcing zone WAF and rate limits).
+- Use `npx wrangler deploy --env staging` for a `*.workers.dev` preview (automatically sends `X-Robots-Tag: noindex, nofollow` and should be protected with Cloudflare Access).
+- Edge rate limiting is bound via `[[ratelimits]]` (`QUOTE_RATE_LIMITER`: 5 quote requests per 60 seconds per IP).
 
 ## Custom Domain Setup (`tsauto.ee`)
 

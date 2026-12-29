@@ -265,6 +265,38 @@ function initHomeInteractions() {
     });
   });
 
+  // Native <dialog> lightbox for workshop gallery photos
+  const lightbox = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const lightboxImg = lightbox?.querySelector<HTMLImageElement>('[data-lightbox-dialog-img]') || null;
+  const lightboxTag = lightbox?.querySelector<HTMLElement>('[data-lightbox-dialog-tag]') || null;
+  const lightboxCaption = lightbox?.querySelector<HTMLElement>('[data-lightbox-dialog-caption]') || null;
+  const lightboxCloseBtn = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]') || null;
+  let lastGalleryTrigger: HTMLElement | null = null;
+
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const img = trigger.querySelector('img');
+        if (!img) return;
+        lastGalleryTrigger = trigger;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        if (lightboxTag) lightboxTag.textContent = trigger.getAttribute('data-lightbox-tag') || '';
+        if (lightboxCaption) lightboxCaption.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+        lightbox.showModal();
+      });
+    });
+
+    lightboxCloseBtn?.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (ev) => {
+      if (ev.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => {
+      lastGalleryTrigger?.focus();
+      lastGalleryTrigger = null;
+    });
+  }
+
   // Sticky mobile bar auto-hide when quote form enters viewport
   const mobileBar = document.querySelector<HTMLElement>('[data-mobile-sticky-bar]');
   const quoteSection = document.getElementById('hinnaparing');
@@ -328,12 +360,19 @@ function initHomeInteractions() {
   const resetBtn = document.querySelector<HTMLButtonElement>('[data-quote-reset]');
 
   const siteKey = form.getAttribute('data-turnstile-sitekey') || '';
-  if (siteKey && !document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
-    const tsScript = document.createElement('script');
-    tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-    tsScript.async = true;
-    tsScript.defer = true;
-    document.head.appendChild(tsScript);
+  const turnstileSlot = document.getElementById('turnstile-slot');
+  if (siteKey) {
+    if (turnstileSlot) {
+      turnstileSlot.setAttribute('data-sitekey', siteKey);
+      turnstileSlot.hidden = false;
+    }
+    if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+      const tsScript = document.createElement('script');
+      tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      tsScript.async = true;
+      tsScript.defer = true;
+      document.head.appendChild(tsScript);
+    }
   }
 
   const errors = JSON.parse(form.getAttribute('data-errors') || '{}') as Record<string, string>;
@@ -408,8 +447,9 @@ function initHomeInteractions() {
     if (!/^[+\d\s().-]{6,25}$/.test(phone)) fail('q-phone', errors.phone || 'Invalid phone');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('q-email', errors.email || 'Invalid email');
     if (vehicleMakeModel.length < 2 && regOrVin.length < 3) {
-      fail('q-vehicle', errors.vehicleOrReg || 'Required');
+      setFieldError('q-vehicle', errors.vehicleOrReg || 'Required');
       document.getElementById('q-reg')?.setAttribute('aria-invalid', 'true');
+      if (!firstInvalid) firstInvalid = document.getElementById('q-reg');
     }
     if (message.length < 10) fail('q-message', errors.message || 'Too short');
     if (!privacyAccepted) fail('q-privacy', errors.privacy || 'Required');

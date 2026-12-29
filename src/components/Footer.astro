@@ -79,9 +79,18 @@ function switchLangHref(target: Lang): string {
       <div class="footer-col">
         <h3 class="footer-heading">{t.footer.colWorkshop}</h3>
         <ul class="footer-list">
-          <li>{BUSINESS.workshopAddress.street}, {BUSINESS.workshopAddress.postalCode} {BUSINESS.workshopAddress.city}</li>
           <li>
-            <a href={BUSINESS.phone.href}>{BUSINESS.phone.international}</a>
+            <a
+              href={BUSINESS.links.googleMapsDirect}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-map-link"
+            >
+              {BUSINESS.workshopAddress.street}, {BUSINESS.workshopAddress.postalCode} {BUSINESS.workshopAddress.city}
+            </a>
+          </li>
+          <li>
+            <a href={BUSINESS.phone.href}>{BUSINESS.phone.display}</a>
           </li>
           <li>
             <a href={BUSINESS.email.href}>{BUSINESS.email.address}</a>

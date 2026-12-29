@@ -1,17 +1,54 @@
 name = "ts-autoteenindus-web"
 main = "src/worker.ts"
 compatibility_date = "2025-10-01"
+workers_dev = false
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/api/*"]
+run_worker_first = true
+
+[[ratelimits]]
+name = "QUOTE_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 5
+period = 60
 
 [vars]
+ENVIRONMENT = "production"
+QUOTE_TO_EMAIL = "tsautoteenindus@gmail.com"
+QUOTE_FROM_EMAIL = "no-reply@tsauto.ee"
+SITE_ORIGIN = "https://www.tsauto.ee"
+
+# Optional staging environment with workers.dev preview (protect behind Cloudflare Access):
+# Deploy with: npx wrangler deploy --env staging
+[env.staging]
+name = "ts-autoteenindus-web-staging"
+workers_dev = true
+
+[env.staging.assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[[env.staging.ratelimits]]
+name = "QUOTE_RATE_LIMITER"
+namespace_id = "1002"
+
+[env.staging.ratelimits.simple]
+limit = 10
+period = 60
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+ALLOW_DEV_ORIGINS = "true"
 QUOTE_TO_EMAIL = "tsautoteenindus@gmail.com"
 QUOTE_FROM_EMAIL = "no-reply@tsauto.ee"
 SITE_ORIGIN = "https://www.tsauto.ee"
 
 # Configure secrets in Cloudflare Dashboard -> Settings -> Variables and Secrets:
-# RESEND_API_KEY       - Email delivery API key (optional; falls back cleanly if unset)
-# TURNSTILE_SECRET_KEY - Cloudflare Turnstile secret key (optional; verified when set)
+# PUBLIC_TURNSTILE_SITE_KEY - Cloudflare Turnstile site key (required in production)
+# TURNSTILE_SECRET_KEY      - Cloudflare Turnstile secret key (required in production; fails closed if unset)
+# RESEND_API_KEY            - Email delivery API key (recommended for live email delivery)
