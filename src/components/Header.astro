@@ -1,0 +1,346 @@
+---
+import { BUSINESS, LANGS, homePath, legalPath, type Lang, type LegalSlug } from '../data/business';
+import { COPY } from '../data/i18n';
+import Icon from './Icon.astro';
+import LiveStatus from './LiveStatus.astro';
+
+export interface Props {
+  lang: Lang;
+  currentLegalSlug?: LegalSlug;
+}
+
+const { lang, currentLegalSlug } = Astro.props;
+const t = COPY[lang];
+const base = homePath(lang);
+
+function switchLangHref(target: Lang): string {
+  return currentLegalSlug ? legalPath(target, currentLegalSlug) : homePath(target);
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href={base} class="brand" aria-label={BUSINESS.legalName}>
+      <span class="brand__mark" aria-hidden="true">
+        <span class="brand__t">T</span><span class="brand__s">S</span>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">TS Autoteenindus</span>
+        <span class="brand__sub">Pärnu mnt 148, Tallinn</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href={`${base}#teenused`}>{t.nav.services}</a>
+      <a href={`${base}#hinnakiri`}>{t.nav.pricing}</a>
+      <a href={`${base}#protsess`}>{t.nav.process}</a>
+      <a href={`${base}#galerii`}>{t.nav.gallery}</a>
+      <a href={`${base}#kontakt`}>{t.nav.contact}</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-status">
+        <LiveStatus lang={lang} variant="compact" surface="dark" />
+      </div>
+
+      <a href={BUSINESS.phone.href} class="header-phone">
+        <Icon name="phone" size={16} />
+        <span>{BUSINESS.phone.display}</span>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label={t.nav.langLabel}>
+        {LANGS.map((code) => (
+          <a
+            href={switchLangHref(code)}
+            class:list={['lang-switch__link', code === lang && 'is-active']}
+            aria-current={code === lang ? 'page' : undefined}
+            hreflang={code}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))}
+      </div>
+
+      <a href={`${base}#hinnaparing`} class="btn btn--primary btn--sm header-cta">
+        {t.nav.quoteCta}
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label={t.nav.menuOpen}
+        data-label-open={t.nav.menuOpen}
+        data-label-close={t.nav.menuClose}
+      >
+        <Icon name="menu" size={22} class="menu-toggle__open" />
+        <Icon name="close" size={22} class="menu-toggle__close" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" hidden>
+    <div class="container mobile-drawer__inner">
+      <div class="mobile-drawer__top">
+        <LiveStatus lang={lang} variant="full" surface="dark" />
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href={`${base}#teenused`} data-drawer-link>{t.nav.services}</a>
+        <a href={`${base}#hinnakiri`} data-drawer-link>{t.nav.pricing}</a>
+        <a href={`${base}#protsess`} data-drawer-link>{t.nav.process}</a>
+        <a href={`${base}#galerii`} data-drawer-link>{t.nav.gallery}</a>
+        <a href={`${base}#kontakt`} data-drawer-link>{t.nav.contact}</a>
+      </nav>
+      <div class="mobile-drawer__actions">
+        <a href={`${base}#hinnaparing`} class="btn btn--primary" data-drawer-link>
+          {t.nav.quoteCta}
+        </a>
+        <a href={BUSINESS.phone.href} class="btn btn--dark-outline">
+          <Icon name="phone" size={16} />
+          <span>{BUSINESS.phone.display}</span>
+        </a>
+      </div>
+      <div class="mobile-drawer__langs" role="group" aria-label={t.nav.langLabel}>
+        {LANGS.map((code) => (
+          <a
+            href={switchLangHref(code)}
+            class:list={['lang-switch__link', code === lang && 'is-active']}
+            aria-current={code === lang ? 'page' : undefined}
+            hreflang={code}
+          >
+            {code.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 70px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.04em;
+  }
+
+  .brand__t {
+    color: #E3413A;
+  }
+
+  .brand__s {
+    color: var(--ink-on-dark);
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .brand__sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .main-nav {
+    display: none;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .main-nav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-on-dark-muted);
+    text-decoration: none;
+  }
+
+  .main-nav a:hover {
+    color: var(--ink-on-dark);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-status,
+  .header-phone,
+  .header-cta {
+    display: none;
+  }
+
+  .header-phone {
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-on-dark);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header-phone:hover {
+    color: #E3564F;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-dark-elevated);
+    overflow: hidden;
+  }
+
+  .lang-switch__link {
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .lang-switch__link:hover {
+    color: var(--ink-on-dark);
+  }
+
+  .lang-switch__link.is-active {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-dark-elevated);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='false'] .menu-toggle__close {
+    display: none;
+  }
+
+  .mobile-drawer {
+    background-color: var(--bg-dark-elevated);
+    border-top: 1px solid var(--border-dark);
+    padding-block: 20px 24px;
+  }
+
+  .mobile-drawer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .mobile-nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border-dark);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink-on-dark);
+  }
+
+  .mobile-drawer__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .mobile-drawer__langs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .mobile-drawer__langs .lang-switch__link {
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+  }
+
+  @media (min-width: 1080px) {
+    .main-nav {
+      display: flex;
+    }
+
+    .header-phone,
+    .header-cta {
+      display: inline-flex;
+    }
+
+    .menu-toggle,
+    .mobile-drawer {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .header-status {
+      display: block;
+    }
+  }
+</style>

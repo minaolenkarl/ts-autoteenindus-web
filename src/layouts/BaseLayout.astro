@@ -1,0 +1,200 @@
+---
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+
+import {
+  BUSINESS,
+  LANGS,
+  homePath,
+  legalPath,
+  type Lang,
+  type LegalSlug,
+} from '../data/business';
+import { COPY } from '../data/i18n';
+import { STATUS_COPY } from '../lib/hours';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  currentLegalSlug?: LegalSlug;
+}
+
+const { lang, title, description, currentLegalSlug } = Astro.props;
+const t = COPY[lang];
+const currentPath = currentLegalSlug ? legalPath(lang, currentLegalSlug) : homePath(lang);
+const canonicalUrl = `${BUSINESS.siteUrl}${currentPath}`;
+
+const alternateUrls = LANGS.map((code) => ({
+  code,
+  href: `${BUSINESS.siteUrl}${currentLegalSlug ? legalPath(code, currentLegalSlug) : homePath(code)}`,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: BUSINESS.legalName,
+  legalName: BUSINESS.legalName,
+  url: BUSINESS.siteUrl,
+  telephone: BUSINESS.phone.international,
+  email: BUSINESS.email.address,
+  taxID: BUSINESS.vatId,
+  identifier: BUSINESS.registryCode,
+  foundingDate: String(BUSINESS.foundedYear),
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: BUSINESS.workshopAddress.street,
+    addressLocality: BUSINESS.workshopAddress.city,
+    postalCode: BUSINESS.workshopAddress.postalCode,
+    addressCountry: BUSINESS.workshopAddress.countryCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: BUSINESS.workshopAddress.lat,
+    longitude: BUSINESS.workshopAddress.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  sameAs: [
+    BUSINESS.links.facebook,
+    BUSINESS.links.instagram,
+    BUSINESS.links.inforegister,
+  ],
+};
+
+const statusCopyJson = JSON.stringify(STATUS_COPY);
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternateUrls.map((alt) => (
+      <link rel="alternate" hreflang={alt.code} href={alt.href} />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={`${BUSINESS.siteUrl}${currentLegalSlug ? legalPath('et', currentLegalSlug) : homePath('et')}`}
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BUSINESS.legalName} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="theme-color" content="#141619" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{t.skipToContent}</a>
+    <Header lang={lang} currentLegalSlug={currentLegalSlug} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} currentLegalSlug={currentLegalSlug} />
+    <CookieConsent lang={lang} />
+
+    <script is:inline define:vars={{ statusCopyJson }}>
+      (function () {
+        // Mobile navigation drawer
+        const toggle = document.querySelector('[data-menu-toggle]');
+        const drawer = document.getElementById('mobile-drawer');
+        if (toggle && drawer) {
+          const setOpen = (open) => {
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute(
+              'aria-label',
+              open ? toggle.getAttribute('data-label-close') : toggle.getAttribute('data-label-open')
+            );
+            drawer.hidden = !open;
+          };
+          toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            setOpen(!expanded);
+          });
+          drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
+            link.addEventListener('click', () => setOpen(false));
+          });
+        }
+
+        // Self-updating Europe/Tallinn open/closed status ticker (handles EET/EEST DST)
+        const copyMap = JSON.parse(statusCopyJson);
+        const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Tallinn',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+
+        function computeStatus(now) {
+          const parts = fmt.formatToParts(now);
+          const weekdayStr = (parts.find((p) => p.type === 'weekday') || {}).value || 'Mon';
+          const hourRaw = Number((parts.find((p) => p.type === 'hour') || {}).value || '0');
+          const minute = Number((parts.find((p) => p.type === 'minute') || {}).value || '0');
+          const hour = hourRaw === 24 ? 0 : hourRaw;
+          const day = weekdayMap[weekdayStr] ?? 1;
+          const mins = hour * 60 + minute;
+          const isWeekday = day >= 1 && day <= 5;
+          if (isWeekday && mins >= 540 && mins < 1080) {
+            return { isOpen: true, state: 'open_today' };
+          }
+          if (isWeekday && mins < 540) {
+            return { isOpen: false, state: 'closed_opens_today' };
+          }
+          if (day >= 1 && day <= 4 && mins >= 1080) {
+            return { isOpen: false, state: 'closed_opens_tomorrow' };
+          }
+          return { isOpen: false, state: 'closed_opens_monday' };
+        }
+
+        function refreshStatusNodes() {
+          const status = computeStatus(new Date());
+          document.querySelectorAll('[data-live-status]').forEach((el) => {
+            const lang = el.getAttribute('data-lang') || 'et';
+            const variant = el.getAttribute('data-variant') || 'compact';
+            const copy = copyMap[lang] || copyMap.et;
+            el.setAttribute('data-open', String(status.isOpen));
+            const textEl = el.querySelector('[data-live-status-text]');
+            if (textEl) {
+              textEl.textContent =
+                variant === 'compact'
+                  ? status.isOpen
+                    ? copy.openBadge + ' · 09:00-18:00'
+                    : copy.closedBadge
+                  : copy.detail[status.state];
+            }
+          });
+        }
+
+        refreshStatusNodes();
+        window.setInterval(refreshStatusNodes, 30000);
+      })();
+    </script>
+  </body>
+</html>

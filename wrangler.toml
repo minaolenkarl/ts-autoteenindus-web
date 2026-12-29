@@ -1,0 +1,12 @@
+name = "ts-autoteenindus-web"
+compatibility_date = "2025-10-01"
+pages_build_output_dir = "dist"
+
+[vars]
+QUOTE_TO_EMAIL = "tsautoteenindus@gmail.com"
+QUOTE_FROM_EMAIL = "no-reply@tsauto.ee"
+SITE_ORIGIN = "https://www.tsauto.ee"
+
+# Configure secrets in Cloudflare Dashboard or via `wrangler pages secret put`:
+# RESEND_API_KEY       - Email delivery API key (optional; falls back cleanly if unset)
+# TURNSTILE_SECRET_KEY - Cloudflare Turnstile secret key (optional; verified when set)

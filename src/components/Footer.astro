@@ -1,0 +1,330 @@
+---
+import {
+  BUSINESS,
+  LANGS,
+  LEGAL_SLUGS,
+  homePath,
+  legalPath,
+  type Lang,
+  type LegalSlug,
+} from '../data/business';
+import { COPY } from '../data/i18n';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  currentLegalSlug?: LegalSlug;
+}
+
+const { lang, currentLegalSlug } = Astro.props;
+const t = COPY[lang];
+const base = homePath(lang);
+const year = new Date().getFullYear();
+
+function switchLangHref(target: Lang): string {
+  return currentLegalSlug ? legalPath(target, currentLegalSlug) : homePath(target);
+}
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-col--brand">
+        <a href={base} class="footer-brand">
+          <span class="footer-brand__mark" aria-hidden="true">
+            <span class="brand__t">T</span><span class="brand__s">S</span>
+          </span>
+          <span class="footer-brand__name">{BUSINESS.legalName}</span>
+        </a>
+        <p class="footer-tagline">{t.footer.tagline}</p>
+        <p class="footer-meta">
+          Reg. {BUSINESS.registryCode} · KMKR {BUSINESS.vatId}
+        </p>
+        <div class="footer-socials">
+          <a
+            href={BUSINESS.links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Facebook"
+          >
+            <Icon name="facebook" size={18} />
+            <span>Facebook</span>
+          </a>
+          <a
+            href={BUSINESS.links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="Instagram"
+          >
+            <Icon name="instagram" size={18} />
+            <span>{BUSINESS.links.instagramHandle}</span>
+          </a>
+          <a
+            href={BUSINESS.links.inforegister}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+          >
+            <Icon name="external" size={16} />
+            <span>Inforegister</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.colWorkshop}</h3>
+        <ul class="footer-list">
+          <li>{BUSINESS.workshopAddress.street}, {BUSINESS.workshopAddress.postalCode} {BUSINESS.workshopAddress.city}</li>
+          <li>
+            <a href={BUSINESS.phone.href}>{BUSINESS.phone.international}</a>
+          </li>
+          <li>
+            <a href={BUSINESS.email.href}>{BUSINESS.email.address}</a>
+          </li>
+          <li>{t.contact.hoursWeekdays}</li>
+          <li>{t.contact.hoursWeekend}</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.colLinks}</h3>
+        <ul class="footer-list">
+          <li><a href={`${base}#teenused`}>{t.nav.services}</a></li>
+          <li><a href={`${base}#hinnakiri`}>{t.nav.pricing}</a></li>
+          <li><a href={`${base}#protsess`}>{t.nav.process}</a></li>
+          <li><a href={`${base}#galerii`}>{t.nav.gallery}</a></li>
+          <li><a href={`${base}#hinnaparing`}>{t.nav.quoteCta}</a></li>
+          <li><a href={`${base}#kontakt`}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">{t.footer.colLegal}</h3>
+        <ul class="footer-list">
+          {LEGAL_SLUGS.map((slug) => (
+            <li>
+              <a href={legalPath(lang, slug)}>{t.footer.legalLabels[slug]}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; {year} {BUSINESS.legalName}. {t.footer.rights}
+      </p>
+
+      <div class="footer-bottom__controls">
+        <button type="button" class="footer-cookie-btn" data-open-cookie-settings>
+          {t.footer.cookieSettings}
+        </button>
+
+        <div class="footer-langs" role="group" aria-label={t.nav.langLabel}>
+          {LANGS.map((code) => (
+            <a
+              href={switchLangHref(code)}
+              class:list={['footer-langs__link', code === lang && 'is-active']}
+              aria-current={code === lang ? 'page' : undefined}
+              hreflang={code}
+            >
+              {code.toUpperCase()}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-dark);
+    color: var(--ink-on-dark);
+    border-top: 1px solid var(--border-dark);
+    padding-block: 56px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: 1.4fr 1.1fr 0.8fr 1.1fr;
+    }
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+
+  .footer-brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .brand__t {
+    color: #E3413A;
+  }
+
+  .brand__s {
+    color: var(--ink-on-dark);
+  }
+
+  .footer-brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .footer-tagline {
+    margin: 0 0 10px;
+    color: var(--ink-on-dark-muted);
+    font-size: 0.92rem;
+    max-width: 320px;
+  }
+
+  .footer-meta {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background-color: var(--bg-dark-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--ink-on-dark);
+  }
+
+  .social-link:hover {
+    border-color: var(--accent);
+  }
+
+  .footer-heading {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-on-dark);
+    margin-bottom: 14px;
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.9rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-list a {
+    text-decoration: none;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-list a:hover {
+    color: var(--ink-on-dark);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-bottom__controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-cookie-btn {
+    background-color: var(--bg-dark-elevated);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .footer-cookie-btn:hover {
+    border-color: var(--ink-on-dark);
+  }
+
+  .footer-langs {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .footer-langs__link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-dark);
+    text-decoration: none;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-langs__link.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+</style>

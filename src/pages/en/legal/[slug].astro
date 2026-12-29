@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegalPageView from '../../../components/LegalPageView.astro';
+import { BUSINESS, LEGAL_SLUGS, type LegalSlug } from '../../../data/business';
+import { LEGAL_DOCS } from '../../../data/legal';
+
+export function getStaticPaths() {
+  return LEGAL_SLUGS.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: LegalSlug };
+const doc = LEGAL_DOCS.en[slug];
+---
+
+<BaseLayout
+  lang="en"
+  title={`${doc.title} | ${BUSINESS.legalName}`}
+  description={doc.metaDescription}
+  currentLegalSlug={slug}
+>
+  <LegalPageView lang="en" slug={slug} />
+</BaseLayout>

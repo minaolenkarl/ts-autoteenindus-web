@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../data/business';
+import { getWorkshopStatus, STATUS_COPY } from '../lib/hours';
+
+export interface Props {
+  lang: Lang;
+  variant?: 'compact' | 'full';
+  surface?: 'dark' | 'light';
+}
+
+const { lang, variant = 'compact', surface = 'dark' } = Astro.props;
+const initial = getWorkshopStatus();
+const copy = STATUS_COPY[lang];
+const initialLabel =
+  variant === 'compact'
+    ? initial.isOpen
+      ? `${copy.openBadge} · 09:00-18:00`
+      : copy.closedBadge
+    : copy.detail[initial.state];
+---
+
+<span
+  class:list={[
+    'status-pill',
+    surface === 'light' && 'status-pill--light',
+  ]}
+  data-live-status
+  data-lang={lang}
+  data-variant={variant}
+  data-open={String(initial.isOpen)}
+  role="status"
+  aria-live="polite"
+>
+  <span class="status-pill__dot" aria-hidden="true"></span>
+  <span data-live-status-text>{initialLabel}</span>
+</span>

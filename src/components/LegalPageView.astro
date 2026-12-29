@@ -1,0 +1,240 @@
+---
+import { LEGAL_SLUGS, homePath, legalPath, type Lang, type LegalSlug } from '../data/business';
+import { COPY } from '../data/i18n';
+import { LEGAL_DOCS } from '../data/legal';
+import Icon from './Icon.astro';
+
+export interface Props {
+  lang: Lang;
+  slug: LegalSlug;
+}
+
+const { lang, slug } = Astro.props;
+const t = COPY[lang];
+const doc = LEGAL_DOCS[lang][slug];
+---
+
+<section class="legal-hero section--dark">
+  <div class="container">
+    <a href={homePath(lang)} class="legal-back">
+      <Icon name="arrow" size={16} class="legal-back__icon" />
+      <span>{t.legalPage.backHome}</span>
+    </a>
+    <h1>{doc.title}</h1>
+    <p class="legal-updated">
+      {t.legalPage.lastUpdatedLabel}: {t.legalPage.lastUpdatedDate}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container legal-layout">
+    <article class="legal-article">
+      <p class="legal-intro">{doc.intro}</p>
+
+      {doc.sections.map((sec) => (
+        <div class="legal-block">
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.bullets && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sec.table && (
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead>
+                  <tr>
+                    {sec.table.headers.map((h) => (
+                      <th scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ))}
+    </article>
+
+    <aside class="legal-sidebar" aria-label={t.legalPage.allPoliciesHeading}>
+      <h2 class="legal-sidebar__heading">{t.legalPage.allPoliciesHeading}</h2>
+      <ul class="legal-sidebar__list">
+        {LEGAL_SLUGS.map((item) => (
+          <li>
+            <a
+              href={legalPath(lang, item)}
+              class:list={['legal-sidebar__link', item === slug && 'is-current']}
+              aria-current={item === slug ? 'page' : undefined}
+            >
+              {t.footer.legalLabels[item]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .legal-hero {
+    padding-block: 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+
+  .legal-back:hover {
+    color: var(--ink-on-dark);
+  }
+
+  .legal-back__icon {
+    transform: rotate(180deg);
+  }
+
+  .legal-updated {
+    margin: 12px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .legal-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  @media (min-width: 960px) {
+    .legal-layout {
+      grid-template-columns: minmax(0, 1fr) 290px;
+      align-items: start;
+    }
+  }
+
+  .legal-intro {
+    font-size: 1.08rem;
+    margin: 0 0 28px;
+    padding: 18px 20px;
+    background-color: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .legal-block {
+    margin-bottom: 30px;
+  }
+
+  .legal-block h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .legal-block p {
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+
+  .legal-block ul {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background-color: var(--bg-elevated);
+  }
+
+  .legal-table th,
+  .legal-table td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .legal-table th {
+    background-color: var(--bg-card);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+
+  .legal-sidebar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .legal-sidebar__heading {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .legal-sidebar__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .legal-sidebar__link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  .legal-sidebar__link:hover {
+    background-color: var(--bg-elevated);
+    color: var(--ink);
+  }
+
+  .legal-sidebar__link.is-current {
+    background-color: var(--bg-dark);
+    color: var(--ink-on-dark);
+    font-weight: 600;
+  }
+</style>

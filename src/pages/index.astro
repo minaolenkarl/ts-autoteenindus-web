@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomePage from '../components/HomePage.astro';
+import { COPY } from '../data/i18n';
+
+const t = COPY.et;
+---
+
+<BaseLayout lang="et" title={t.meta.title} description={t.meta.description}>
+  <HomePage lang="et" />
+</BaseLayout>
