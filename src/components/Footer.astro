@@ -38,10 +38,10 @@ function switchLangHref(target: Lang): string {
         </a>
         <p class="footer-tagline">{t.footer.tagline}</p>
         <p class="footer-meta">
-          Registrikood: {BUSINESS.registryCode} · KMKR: {BUSINESS.vatId}
+          {t.footer.registryLabel}: {BUSINESS.registryCode} · {t.footer.vatLabel}: {BUSINESS.vatId}
         </p>
         <p class="footer-meta">
-          {t.footer.sinceLabel} {BUSINESS.foundedYear} · {BUSINESS.phone.display}
+          {t.footer.sinceLabel} {BUSINESS.foundedYear}{t.footer.sinceSuffix} · {BUSINESS.phone.display}
         </p>
         <div class="footer-socials">
           <a

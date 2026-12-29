@@ -184,6 +184,7 @@ export interface SiteCopy {
     emailLabel: string;
     socialLabel: string;
     registryLabel: string;
+    socialRegistryLabel: string;
     mapTitle: string;
     mapPrivacyNotice: string;
     mapLoadBtn: string;
@@ -194,6 +195,9 @@ export interface SiteCopy {
   footer: {
     tagline: string;
     sinceLabel: string;
+    sinceSuffix: string;
+    registryLabel: string;
+    vatLabel: string;
     colWorkshop: string;
     colLinks: string;
     colLegal: string;
@@ -235,9 +239,9 @@ export const COPY: Record<Lang, SiteCopy> = {
     meta: {
       title: 'TS Autoteenindus OÜ | Autoremont, diagnostika ja rehvivahetus Tallinnas',
       description:
-        'TS Autoteenindus OÜ Pärnu mnt 148, Tallinn. Autode hooldus, remont, diagnostika, kliimatäitmine, keevitustööd ja rehvivahetus. Küsi tasuta hinnapakkumist.',
+        'TS Autoteenindus OÜ Pärnu mnt 148, Tallinn. Autode hooldus, remont, diagnostika, kliimatäitmine, keevitustööd ja rehvivahetus. Küsige tasuta hinnapakkumist.',
     },
-    skipToContent: 'Liigu põhisisu juurde',
+    skipToContent: 'Liikuge põhisisu juurde',
     nav: {
       services: 'Teenused',
       pricing: 'Hinnakiri',
@@ -248,30 +252,30 @@ export const COPY: Record<Lang, SiteCopy> = {
       phonePrefix: 'Tel:',
       mainNavLabel: 'Põhinavigatsioon',
       mobileNavLabel: 'Mobiilinavigatsioon',
-      menuOpen: 'Ava menüü',
-      menuClose: 'Sulge menüü',
+      menuOpen: 'Avage menüü',
+      menuClose: 'Sulgege menüü',
       langLabel: 'Keelevalik',
     },
     hero: {
       headline: 'Aus autoremont ja diagnostika Pärnu maanteel Tallinnas',
       subheadline:
-        'Õlivahetus, pidurid, diagnostika, kliima, veermik, rehvid ja suuremahulised mootoritööd. Suhtled otse mehaanikuga ja tead hinda enne töö algust.',
-      primaryCta: 'Küsi tasuta hinnapakkumist',
-      secondaryCta: 'Helista +372 5558 2611',
+        'Õlivahetus, pidurid, diagnostika, kliima, veermik, rehvid ja suuremahulised mootoritööd. Suhtlete otse mehaanikuga ja teate hinda enne töö algust.',
+      primaryCta: 'Küsige tasuta hinnapakkumist',
+      secondaryCta: 'Helistage +372 5558 2611',
       factLocationLabel: 'Töökoda',
       factLocationValue: 'Pärnu mnt 148, Tallinn',
       factSinceLabel: 'Tegutseb Tallinnas alates',
-      factSinceValue: '2019',
+      factSinceValue: '2019. aastast',
       factWarrantyLabel: 'Tööde ja varuosade garantii',
       factWarrantyValue: '2 aastat (VÕS)',
-      factReviewsLabel: 'Google arvustused',
-      factReviewsCta: '5.0 / 5 Google arvustused',
+      factReviewsLabel: 'Google\'i arvustused',
+      factReviewsCta: '5,0 / 5 Google\'i arvustused',
       photoAlt:
         'TS Autoteenindus töökoja sissepääs ja valgustatud silt aadressil Pärnu maantee 148, Tallinn',
     },
     services: {
       eyebrow: 'Teenused',
-      title: 'Täielik töökojavõimekus ühest kohast',
+      title: 'Kõik hooldus- ja remonditööd ühest kohast',
       lead: 'Tegeleme nii igapäevase korralise hoolduse kui ka keerukamate mehaaniliste, elektriliste ja veermikutöödega kõikidele levinud automarkidele.',
       groups: [
         {
@@ -415,14 +419,14 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Rataste vahetus', price: '30 €', category: 'tires' },
       ],
       pricingHighlights: [
-        { label: 'Tallinnas alates', value: '2019' },
+        { label: 'Tallinnas alates', value: '2019. aastast' },
         { label: 'Töötund (sis. 24% KM)', value: '42 €/h' },
         { label: 'Tööde ja uute varuosade garantii', value: '2 aastat (VÕS)' },
         { label: 'Lisatööd', value: 'Alati eelneval kokkuleppel' },
       ],
-      cardCta: 'Küsi pakkumist',
-      rowQuoteLabel: 'Küsi hinda',
-      askQuoteCta: 'Küsi täpset pakkumist oma autole',
+      cardCta: 'Küsige pakkumist',
+      rowQuoteLabel: 'Küsige hinda',
+      askQuoteCta: 'Küsige täpset pakkumist oma autole',
     },
     process: {
       eyebrow: 'Kuidas töö käib',
@@ -431,9 +435,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       steps: [
         {
           number: '01',
-          title: 'Saada tasuta hinnapäring',
+          title: 'Saatke tasuta hinnapäring',
           description:
-            'Kirjelda muret või soovitud hooldust vormi kaudu või helista otse numbril +372 5558 2611. Registreerimisnumber aitab varuosad kohe täpselt leida.',
+            'Kirjeldage muret või soovitud hooldust vormi kaudu või helistage otse numbril +372 5558 2611. Registreerimisnumber aitab varuosad kohe täpselt leida.',
         },
         {
           number: '02',
@@ -454,33 +458,33 @@ export const COPY: Record<Lang, SiteCopy> = {
             'Anname sõiduki üle kokkulepitud ajal ning selgitame tehtud töid ja järgmisi hooldusvajadusi.',
         },
       ],
-      sinceBadge: 'Tegutseb Tallinnas alates 2019',
+      sinceBadge: 'Tegutseb Tallinnas alates 2019. aastast',
       reviewsHeading: 'Klientide hinnangud Google\'is',
-      reviewsSummary: '5.0 / 5 keskmine hinne (4 Google arvustust, kõik 5 tärni)',
+      reviewsSummary: '5,0 / 5 keskmine hinne (4 Google\'i arvustust, kõik 5 tärni)',
       reviews: [
         {
           author: 'Martin Täht',
           rating: 5,
           quote:
             'Sai vahetatud kahemassiline hooratas koos sidurikomplektiga ja auto sõidab jälle muretult.',
-          meta: 'Google arvustus · 5/5',
+          meta: 'Google\'i arvustus · 5/5',
         },
         {
           author: 'Mark Loit',
           rating: 5,
           quote: 'Good shop, honest people, reasonable prices',
           translation: 'Hea töökoda, ausad inimesed, mõistlikud hinnad',
-          meta: 'Google arvustus (algtekst EN) · 5/5',
+          meta: 'Google\'i arvustus (algtekst EN) · 5/5',
         },
       ],
-      reviewsCta: 'Vaata kõiki arvustusi Google\'is',
+      reviewsCta: 'Vaadake kõiki arvustusi Google\'is',
     },
     gallery: {
-      eyebrow: 'Reaalsed tööd töökojast',
+      eyebrow: 'Fotod meie töökojast',
       title: 'Tehtud tööd Pärnu mnt 148 töökojas',
-      lead: 'Kõik fotod on tehtud TS Autoteeninduse töökojas Pärnu maantee 148 aadressil. Suurendamiseks klõpsa fotol.',
-      lightboxClose: 'Sulge eelvaade',
-      lightboxHint: 'Ava suuremalt',
+      lead: 'Kõik fotod on tehtud TS Autoteeninduse töökojas Pärnu maantee 148 aadressil. Suurendamiseks klõpsake fotol.',
+      lightboxClose: 'Sulgege eelvaade',
+      lightboxHint: 'Avage suuremalt',
       items: [
         {
           id: 'engines',
@@ -516,15 +520,15 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     quote: {
       eyebrow: 'Tasuta hinnapakkumine',
-      title: 'Küsi tasuta hinnapakkumist',
-      lead: 'Täida vorm ja vastame tööpäevadel esimesel võimalusel. Varuosade täpseks pakkumiseks lisa auto registreerimisnumber või VIN-kood.',
-      directCallPrefix: 'Kiire küsimus? Helista otse:',
+      title: 'Küsige tasuta hinnapakkumist',
+      lead: 'Täitke vorm ja vastame tööpäevadel esimesel võimalusel. Varuosade täpseks pakkumiseks lisage auto registreerimisnumber või VIN-kood.',
+      directCallPrefix: 'Kiire küsimus? Helistage otse:',
       warrantyTitle: '2-aastane garantii ja läbipaistev hind',
       warrantyText:
         'Kõigile teostatud remonditöödele ja meie tarnitud uutele varuosadele kehtib Eesti seadusest tulenev 2-aastane pretensiooniõigus (VÕS). Lisatööd kinnitatakse alati enne tegemist.',
-      reviewsCta: '5.0 / 5 Google arvustused',
+      reviewsCta: '5,0 / 5 Google\'i arvustused',
       fields: {
-        name: 'Täisnimi',
+        name: 'Ees- ja perekonnanimi',
         namePlaceholder: 'Nt Mart Tamm',
         phone: 'Telefoninumber',
         phonePlaceholder: '+372 5xxx xxxx',
@@ -540,13 +544,13 @@ export const COPY: Record<Lang, SiteCopy> = {
         category: 'Teenuse kategooria',
         message: 'Probleemi või soovitud töö kirjeldus',
         messagePlaceholder:
-          'Kirjelda sümptomeid, soovitud hooldust või remonditöid ja sobivat aega...',
+          'Kirjeldage muret, soovitud hooldust või remonditöid ja sobivat aega...',
         privacyPrefix: 'Olen tutvunud ',
         privacyLinkText: 'privaatsuspoliitikaga',
         privacySuffix: ' ja nõustun oma andmete töötlemisega hinnapäringule vastamiseks.',
         marketingLabel:
           'Soovin saada aeg-ajalt hooajalisi meeldetuletusi ja pakkumisi (nt rehvivahetus). Valikuline.',
-        submit: 'Saada hinnapäring',
+        submit: 'Saatke hinnapäring',
         submitting: 'Saadan päringut...',
         requiredNote: 'Tärniga (*) tähistatud väljad on kohustuslikud.',
       },
@@ -562,21 +566,21 @@ export const COPY: Record<Lang, SiteCopy> = {
         { value: 'other', label: 'Muu töö või ostueelne kontroll' },
       ],
       errors: {
-        name: 'Palun sisesta oma nimi.',
-        phone: 'Palun sisesta kehtiv telefoninumber.',
-        email: 'Palun sisesta kehtiv e-posti aadress.',
-        vehicleOrReg: 'Palun sisesta auto mark ja mudel või registreerimisnumber / VIN.',
-        message: 'Palun kirjelda soovitud tööd või probleemi (vähemalt 10 tähemärki).',
+        name: 'Palun sisestage oma nimi.',
+        phone: 'Palun sisestage kehtiv telefoninumber.',
+        email: 'Palun sisestage kehtiv e-posti aadress.',
+        vehicleOrReg: 'Palun sisestage auto mark ja mudel või registreerimisnumber / VIN.',
+        message: 'Palun kirjeldage soovitud tööd või probleemi (vähemalt 10 tähemärki).',
         privacy: 'Päringu saatmiseks tuleb kinnitada privaatsuspoliitikaga tutvumine.',
-        generic: 'Päringu saatmine ebaõnnestus. Palun kontrolli välju või helista +372 5558 2611.',
-        network: 'Ühendus serveriga katkes. Palun proovi uuesti või saada päring e-postiga.',
+        generic: 'Päringu saatmine ebaõnnestus. Palun kontrollige välju või helistage +372 5558 2611.',
+        network: 'Ühendus serveriga katkes. Palun proovige uuesti või saatke päring e-postiga.',
       },
       success: {
         title: 'Hinnapäring on kätte saadud',
-        body: 'Aitäh! Võtame Sinuga ühendust tööpäevadel kell 09:00-18:00.',
-        fallbackNote: 'Kiirema küsimuse korral helista julgelt numbril +372 5558 2611.',
-        mailtoFallbackBtn: 'Saada koopia otse e-posti rakendusega',
-        resetBtn: 'Saada uus päring',
+        body: 'Täname! Võtame Teiega ühendust tööpäevadel kell 09:00-18:00.',
+        fallbackNote: 'Kiirema küsimuse korral helistage julgelt numbril +372 5558 2611.',
+        mailtoFallbackBtn: 'Saatke päring oma e-postist',
+        resetBtn: 'Saatke uus päring',
       },
       mobileBar: {
         call: '+372 5558 2611',
@@ -585,30 +589,34 @@ export const COPY: Record<Lang, SiteCopy> = {
     },
     contact: {
       eyebrow: 'Kontakt ja asukoht',
-      title: 'Tule läbi või võta ühendust',
+      title: 'Tulge läbi või võtke ühendust',
       lead: 'Asume Tallinnas Pärnu maantee 148 hoovis, mugava ligipääsuga nii kesklinnast kui Järve suunalt.',
       addressLabel: 'Töökoja aadress',
       hoursLabel: 'Lahtiolekuajad',
-      hoursWeekdays: 'Esmaspäev - Reede: 09:00 - 18:00',
-      hoursWeekend: 'Laupäev - Pühapäev: Suletud',
+      hoursWeekdays: 'Esmaspäev-reede: 09:00-18:00',
+      hoursWeekend: 'Laupäev-pühapäev: suletud',
       phoneLabel: 'Telefon',
       emailLabel: 'E-post',
       socialLabel: 'Sotsiaalmeedia',
       registryLabel: 'Ettevõtte andmed',
-      mapTitle: 'TS Autoteenindus asukoht kaardil',
+      socialRegistryLabel: 'Sotsiaalmeedia ja ettevõtte andmed',
+      mapTitle: 'TS Autoteeninduse asukoht kaardil',
       mapPrivacyNotice:
-        'Privaatsuse kaitseks ei laeta välist kaarti enne Sinu nõusolekut. Klõpsa allpool, et laadida interaktiivne OpenStreetMap kaart.',
-      mapLoadBtn: 'Laadi kaart',
-      mapOpenOsm: 'Ava OpenStreetMapis',
-      mapOpenGoogle: 'Ava Google Mapsis',
-      mapOpenWaze: 'Ava Waze\'is',
+        'Privaatsuse kaitseks ei laeta välist kaarti enne Teie nõusolekut. Klõpsake allpool, et laadida interaktiivne OpenStreetMap kaart.',
+      mapLoadBtn: 'Laadige kaart',
+      mapOpenOsm: 'Avage OpenStreetMapis',
+      mapOpenGoogle: 'Avage Google Mapsis',
+      mapOpenWaze: 'Avage Waze\'is',
     },
     footer: {
-      tagline: 'Usaldusväärne autoremont, diagnostika ja rehvivahetus Tallinnas alates 2019.',
+      tagline: 'Usaldusväärne autoremont, diagnostika ja rehvivahetus Tallinnas alates 2019. aastast.',
       sinceLabel: 'Alates',
+      sinceSuffix: '. aastast',
+      registryLabel: 'Registrikood',
+      vatLabel: 'KMKR',
       colWorkshop: 'Töökoda',
-      colLinks: 'Navigatsioon',
-      colLegal: 'Juriidiline ja privaatsus',
+      colLinks: 'Menüü',
+      colLegal: 'Juriidiline info',
       cookieSettings: 'Küpsiste seaded',
       rights: 'Kõik õigused kaitstud.',
       legalLabels: {
@@ -616,25 +624,25 @@ export const COPY: Record<Lang, SiteCopy> = {
         terms: 'Kasutustingimused',
         cookies: 'Küpsiste poliitika',
         imprint: 'Juriidiline teave',
-        cancellation: 'Tagastus-, tühistamis- ja garantiitingimused',
+        cancellation: 'Tühistamis- ja garantiitingimused',
         accessibility: 'Ligipääsetavuse avaldus',
         disclaimers: 'Vastutusest loobumine',
-        'ip-takedown': 'Intellektuaalomand ja eemaldamine',
+        'ip-takedown': 'Autoriõigus ja sisu eemaldamine',
       },
     },
     cookies: {
       bannerTitle: 'Küpsiste eelistused',
       bannerText:
-        'Kasutame ainult hädavajalikke küpsiseid veebilehe toimimiseks. Analüütika ja välised kaardimanused laaditakse ainult Sinu selgesõnalisel nõusolekul.',
-      acceptAll: 'Nõustu kõigiga',
-      rejectAll: 'Keeldu valikulistest',
-      manage: 'Halda eelistusi',
-      policyLink: 'Loe küpsiste poliitikat',
-      modalTitle: 'Halda küpsiste eelistusi',
+        'Kasutame ainult hädavajalikke küpsiseid veebilehe toimimiseks. Analüütika ja välised kaardid laaditakse ainult Teie selgesõnalisel nõusolekul.',
+      acceptAll: 'Nõustuge kõigiga',
+      rejectAll: 'Ainult vajalikud',
+      manage: 'Hallake eelistusi',
+      policyLink: 'Lugege küpsiste poliitikat',
+      modalTitle: 'Hallake küpsiste eelistusi',
       modalIntro:
-        'Vali, milliseid kategooriaid lubad. Valikulised teenused on vaikimisi välja lülitatud ja saad oma valikut igal ajal jalusest muuta.',
-      savePreferences: 'Salvesta eelistused',
-      close: 'Sulge',
+        'Valige, milliseid kategooriaid lubate. Valikulised teenused on vaikimisi välja lülitatud ja saate oma valikut igal ajal jalusest muuta.',
+      savePreferences: 'Salvestage eelistused',
+      close: 'Sulgege',
       alwaysOn: 'Alati aktiivne',
       categories: {
         necessary: {
@@ -646,8 +654,8 @@ export const COPY: Record<Lang, SiteCopy> = {
           desc: 'Anonüümne külastusstatistika lehe kasutusmugavuse parandamiseks. Vaikimisi keelatud.',
         },
         embeds: {
-          title: 'Välised kaardimanused',
-          desc: 'Lubab laadida interaktiivse OpenStreetMap asukohakaardi kontaktilehel.',
+          title: 'Välised kaardid',
+          desc: 'Lubab laadida interaktiivse OpenStreetMap asukohakaardi kontakti lehel.',
         },
       },
     },
@@ -1027,6 +1035,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       emailLabel: 'Email',
       socialLabel: 'Social Media',
       registryLabel: 'Company Details',
+      socialRegistryLabel: 'Social media and company details',
       mapTitle: 'TS Autoteenindus location map',
       mapPrivacyNotice:
         'To protect your privacy, third-party map tiles are not loaded until you consent. Click below to load the interactive OpenStreetMap view.',
@@ -1038,6 +1047,9 @@ export const COPY: Record<Lang, SiteCopy> = {
     footer: {
       tagline: 'Reliable auto repair, diagnostics, and tire service in Tallinn since 2019.',
       sinceLabel: 'Since',
+      sinceSuffix: '',
+      registryLabel: 'Registry code',
+      vatLabel: 'VAT ID',
       colWorkshop: 'Workshop',
       colLinks: 'Navigation',
       colLegal: 'Legal & Privacy',
@@ -1460,6 +1472,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       emailLabel: 'Эл. почта',
       socialLabel: 'Социальные сети',
       registryLabel: 'Реквизиты компании',
+      socialRegistryLabel: 'Социальные сети и реквизиты компании',
       mapTitle: 'Расположение TS Autoteenindus на карте',
       mapPrivacyNotice:
         'Для защиты конфиденциальности внешняя карта не загружается без вашего согласия. Нажмите ниже, чтобы загрузить интерактивную карту OpenStreetMap.',
@@ -1471,6 +1484,9 @@ export const COPY: Record<Lang, SiteCopy> = {
     footer: {
       tagline: 'Надежный авторемонт, диагностика и шиномонтаж в Таллинне с 2019 года.',
       sinceLabel: 'С',
+      sinceSuffix: ' года',
+      registryLabel: 'Рег. код',
+      vatLabel: 'KMKR',
       colWorkshop: 'Мастерская',
       colLinks: 'Навигация',
       colLegal: 'Правовая информация',

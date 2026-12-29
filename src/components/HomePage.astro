@@ -273,7 +273,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       <div class="reviews-summary">
         <span class="reviews-summary__since">{t.process.sinceBadge}</span>
         <div class="reviews-summary__score-row">
-          <span class="reviews-summary__score">{BUSINESS.googleRating.score}</span>
+          <span class="reviews-summary__score">{lang === 'et' ? BUSINESS.googleRating.score.replace('.', ',') : BUSINESS.googleRating.score}</span>
           <div class="reviews-summary__stars-wrap">
             <div class="star-row" aria-label="5 / 5">
               {starIndices.map(() => (
@@ -735,7 +735,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </div>
 
         <div class="contact-block">
-          <span class="contact-block__label">{t.contact.socialLabel} & {t.contact.registryLabel}</span>
+          <span class="contact-block__label">{t.contact.socialRegistryLabel}</span>
           <div class="contact-links">
             <a href={BUSINESS.links.facebook} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
               <Icon name="facebook" size={16} />

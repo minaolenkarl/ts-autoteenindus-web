@@ -391,7 +391,7 @@ function initHomeInteractions() {
     message: string;
   }) => {
     const vehicle = payload.vehicleMakeModel || payload.regOrVin;
-    const subject = `Hinnaparing: ${vehicle} (${payload.name})`;
+    const subject = `Hinnapäring: ${vehicle} (${payload.name})`;
     const body = [
       `Nimi / Name: ${payload.name}`,
       `Telefon / Phone: ${payload.phone}`,

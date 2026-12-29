@@ -216,7 +216,7 @@ export function buildQuoteEmail(quote: SanitizedQuote, fromEmail: string, toEmai
   const safeReplyTo = stripHeaderNewlines(quote.email);
   const safeNameHeader = stripHeaderNewlines(quote.name);
   const safeVehicleHeader = stripHeaderNewlines(quote.vehicleMakeModel || quote.regOrVin);
-  const subject = stripHeaderNewlines(`Hinnaparing: ${safeVehicleHeader} (${safeNameHeader})`).slice(
+  const subject = stripHeaderNewlines(`Hinnapäring: ${safeVehicleHeader} (${safeNameHeader})`).slice(
     0,
     200
   );

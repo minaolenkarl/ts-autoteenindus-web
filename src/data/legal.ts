@@ -26,14 +26,14 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
       metaDescription:
         'TS Autoteenindus OÜ privaatsuspoliitika: kogutavad isikuandmed, töötlemise õiguslik alus, säilitustähtajad ja andmesubjekti õigused vastavalt GDPR-ile.',
       intro:
-        'Käesolev privaatsuspoliitika selgitab, kuidas TS Autoteenindus OÜ kogub, kasutab ja kaitseb Sinu isikuandmeid veebilehe tsauto.ee ja hinnapäringu vormi kasutamisel vastavalt Euroopa Liidu isikuandmete kaitse üldmäärusele (GDPR) ja Eesti isikuandmete kaitse seadusele.',
+        'Käesolev privaatsuspoliitika selgitab, kuidas TS Autoteenindus OÜ kogub, kasutab ja kaitseb Teie isikuandmeid veebilehe tsauto.ee ja hinnapäringu vormi kasutamisel vastavalt Euroopa Liidu isikuandmete kaitse üldmäärusele (GDPR) ja Eesti isikuandmete kaitse seadusele.',
       sections: [
         {
           heading: '1. Vastutav töötleja',
           paragraphs: [
             'Isikuandmete vastutav töötleja on TS Autoteenindus OÜ (registrikood 14779056, KMKR EE102179981).',
             'Töökoja aadress: Pärnu maantee 148, 11317 Tallinn, Eesti. Juriidiline aadress: Herne tn 24a-3, 10135 Tallinn, Eesti.',
-            'Privaatsusküsimustes võta ühendust e-postil tsautoteenindus@gmail.com või telefonil +372 5558 2611.',
+            'Privaatsusküsimustes võtke ühendust e-postil tsautoteenindus@gmail.com või telefonil +372 5558 2611.',
           ],
         },
         {
@@ -44,8 +44,8 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
           bullets: [
             'Hinnapäringu vormi andmed: täisnimi, telefoninumber, e-posti aadress, sõiduki mark, mudel, väljalaskeaasta, valikuline registreerimisnumber või VIN-kood, teenuse kategooria ja töö kirjeldus.',
             'Nõusoleku andmed: kinnitus privaatsuspoliitikaga tutvumise kohta ning valikuline turundusnõusolek (vaikimisi märkimata).',
-            'Tehnilised serverilogid: IP-aadress, brauseri tüüp ja päringu ajatempel Cloudflare turva- ja majutusteenuse raames.',
-            'Küpsiste eelistused: Sinu valitud küpsiste kategooriad ja keele-eelistus. Analüütika või välised kaardimanused laaditakse ainult Sinu nõusolekul.',
+            'Tehnilised serverilogid: IP-aadress, brauseri tüüp ja päringu ajatempel Cloudflare\'i turva- ja majutusteenuse raames.',
+            'Küpsiste eelistused: Teie valitud küpsiste kategooriad ja keele-eelistus. Analüütika või välised kaardid laaditakse ainult Teie nõusolekul.',
           ],
         },
         {
@@ -56,19 +56,19 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
           bullets: [
             'Lepingu ettevalmistamine ja täitmine (art 6 lg 1 p b): hinnapakkumise koostamine, varuosade sobivuse kontroll ja tööaja broneerimine.',
             'Õigustatud huvi (art 6 lg 1 p f): veebilehe turvalisuse tagamine, rämpsposti tõkestamine ja süsteemi tõrgete ennetamine.',
-            'Nõusolek (art 6 lg 1 p a): hooajaliste meeldetuletuste saatmine (kui märkisid vastava kasti), valikuline analüütika ja väliste kaartide laadimine.',
+            'Nõusolek (art 6 lg 1 p a): hooajaliste meeldetuletuste saatmine (kui märkisite vastava kasti), valikuline analüütika ja väliste kaartide laadimine.',
             'Seadusest tulenev kohustus (art 6 lg 1 p c): raamatupidamis- ja garantiidokumentide säilitamine.',
           ],
         },
         {
           heading: '4. Volitatud töötlejad ja kolmandad osapooled',
           paragraphs: [
-            'Me ei müü ega rendi Sinu isikuandmeid. Kasutame teenuse osutamiseks järgmisi usaldusväärseid partnereid:',
+            'Me ei müü ega rendi Teie isikuandmeid. Kasutame teenuse osutamiseks järgmisi usaldusväärseid partnereid:',
           ],
           bullets: [
             'Cloudflare, Inc. (veebimajutus, SSL/TLS turvalisus, DDoS kaitse ja valikuline Turnstile robotitõrje).',
             'E-posti edastusteenus (nt Resend või Gmail): hinnapäringu toimetamiseks TS Autoteenindus OÜ postkasti.',
-            'OpenStreetMap (ainult siis, kui annad nõusoleku kaardi laadimiseks kontaktisektsioonis).',
+            'OpenStreetMap (ainult siis, kui annate nõusoleku kaardi laadimiseks kontakti lehel).',
           ],
         },
         {
@@ -79,16 +79,16 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
           bullets: [
             'Hinnapäringud, millest ei kujune tellimust: kuni 12 kuud alates päringu esitamisest.',
             'Arved ja remondilepingute andmed: 7 aastat vastavalt Eesti raamatupidamise seadusele.',
-            'Turundusnõusoleku andmed: kuni nõusoleku tagasivõtmiseni. Iga turunduskiri sisaldab selget loobumislinki või võid kirjutada aadressile tsautoteenindus@gmail.com.',
+            'Turundusnõusoleku andmed: kuni nõusoleku tagasivõtmiseni. Iga turunduskiri sisaldab selget loobumislinki või võite kirjutada aadressile tsautoteenindus@gmail.com.',
             'Tehnilised turvalogid: kuni 30 päeva.',
           ],
         },
         {
-          heading: '6. Sinu õigused ja järelevalveasutus',
+          heading: '6. Teie õigused ja järelevalveasutus',
           paragraphs: [
-            'Sul on õigus küsida juurdepääsu oma isikuandmetele, nõuda ebaõigete andmete parandamist, andmete kustutamist, töötlemise piiramist, andmete ülekandmist ning võtta antud nõusolek igal ajal tagasi.',
-            'Õiguste kasutamiseks kirjuta aadressile tsautoteenindus@gmail.com. Vastame hiljemalt 30 päeva jooksul.',
-            'Kui leiad, et Sinu õigusi on rikutud, on Sul õigus esitada kaebus Andmekaitse Inspektsioonile (Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee).',
+            'Teil on õigus küsida juurdepääsu oma isikuandmetele, nõuda ebaõigete andmete parandamist, andmete kustutamist, töötlemise piiramist, andmete ülekandmist ning võtta antud nõusolek igal ajal tagasi.',
+            'Õiguste kasutamiseks kirjutage aadressile tsautoteenindus@gmail.com. Vastame hiljemalt 30 päeva jooksul.',
+            'Kui leiate, et Teie õigusi on rikutud, on Teil õigus esitada kaebus Andmekaitse Inspektsioonile (Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee).',
           ],
         },
       ],
@@ -99,7 +99,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
       metaDescription:
         'TS Autoteenindus OÜ veebilehe kasutustingimused: hinnapakkumiste olemus, intellektuaalomand, vastutuse piiramine ja vaidluste lahendamine Eesti Vabariigis.',
       intro:
-        'Veebilehte tsauto.ee kasutades nõustud käesolevate kasutustingimustega. Tingimused kehtivad TS Autoteenindus OÜ (registrikood 14779056) veebilehe ja selle kaudu esitatavate hinnapäringute suhtes.',
+        'Veebilehte tsauto.ee kasutades nõustute käesolevate kasutustingimustega. Tingimused kehtivad TS Autoteenindus OÜ (registrikood 14779056) veebilehe ja selle kaudu esitatavate hinnapäringute suhtes.',
       sections: [
         {
           heading: '1. Veebilehe lubatud kasutus',
@@ -142,13 +142,13 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
       metaDescription:
         'TS Autoteenindus OÜ küpsiste poliitika: kasutatavad küpsised, kategooriad, säilitusaeg ja nõusoleku haldamine.',
       intro:
-        'Veebileht tsauto.ee järgib ranget eelneva nõusoleku (opt-in) põhimõtet. Enne Sinu selgesõnalist valikut ei laadita ühtegi analüütikaskripti, jälgimispikslit ega kolmanda osapoole kaardimanust.',
+        'Veebileht tsauto.ee järgib ranget eelneva nõusoleku (opt-in) põhimõtet. Enne Teie selgesõnalist valikut ei laadita ühtegi analüütikaskripti, jälgimispikslit ega kolmanda osapoole kaarti.',
       sections: [
         {
           heading: '1. Kuidas küpsiseid kasutame',
           paragraphs: [
-            'Küpsised ja brauseri kohalik salvestusruum (localStorage) on väikesed andmefailid, mis aitavad veebilehel meeles pidada Sinu privaatsuseelistusi ja tagada turvalise toimimise.',
-            'Valikulisi kategooriaid (analüütika ja välised kaardimanused) saad igal ajal sisse või välja lülitada veebilehe jaluses oleva nupu "Küpsiste seaded" kaudu.',
+            'Küpsised ja brauseri kohalik salvestusruum (localStorage) on väikesed andmefailid, mis aitavad veebilehel meeles pidada Teie privaatsuseelistusi ja tagada turvalise toimimise.',
+            'Valikulisi kategooriaid (analüütika ja välised kaardid) saate igal ajal sisse või välja lülitada veebilehe jaluses oleva nupu "Küpsiste seaded" kaudu.',
           ],
         },
         {
@@ -162,7 +162,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
               [
                 'tsauto_cookie_consent',
                 'Hädavajalik',
-                'Salvestab Sinu küpsiste kategooriate valiku (localStorage).',
+                'Salvestab Teie küpsiste kategooriate valiku (localStorage).',
                 'TS Autoteenindus OÜ',
                 '12 kuud',
               ],
@@ -174,9 +174,9 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
                 '30 min kuni 24 tundi',
               ],
               [
-                'OpenStreetMap manuse laadimine',
-                'Välised manused (valikuline)',
-                'Laaditakse ainult Sinu nõusolekul kontakti asukohakaardi kuvamiseks.',
+                'OpenStreetMap kaardi laadimine',
+                'Välised kaardid (valikuline)',
+                'Laaditakse ainult Teie nõusolekul kontakti asukohakaardi kuvamiseks.',
                 'OpenStreetMap Foundation',
                 'Seansi kestel',
               ],
@@ -186,7 +186,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '3. Nõusoleku muutmine ja tagasivõtmine',
           paragraphs: [
-            'Saad oma nõusolekut igal ajal muuta või selle tagasi võtta, klõpsates jaluses nupule "Küpsiste seaded". Samuti saad küpsised kustutada oma veebibrauseri seadetest.',
+            'Saate oma nõusolekut igal ajal muuta või selle tagasi võtta, klõpsates jaluses nupule "Küpsiste seaded". Samuti saate küpsised kustutada oma veebibrauseri seadetest.',
           ],
         },
       ],
@@ -217,7 +217,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
     },
     cancellation: {
       slug: 'cancellation',
-      title: 'Tagastus-, tühistamis- ja garantiitingimused',
+      title: 'Tühistamis- ja garantiitingimused',
       metaDescription:
         'TS Autoteenindus OÜ broneeringute tühistamise, eritellimusel varuosade tagastamise ja tööde garantii tingimused vastavalt VÕS-ile.',
       intro:
@@ -226,7 +226,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '1. Broneeringu tühistamine ja muutmine',
           paragraphs: [
-            'Kui Sa ei saa kokkulepitud ajal tulla, palume sellest teada anda vähemalt 24 tundi ette telefonil +372 5558 2611 või e-postil tsautoteenindus@gmail.com.',
+            'Kui Te ei saa kokkulepitud ajal tulla, palume sellest teada anda vähemalt 24 tundi ette telefonil +372 5558 2611 või e-postil tsautoteenindus@gmail.com.',
             'Õigeaegne tühistamine või uue aja kokkuleppimine on tasuta.',
           ],
         },
@@ -277,7 +277,7 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '2. Ligipääsetavuse probleemist teatamine',
           paragraphs: [
-            'Kui märkad veebilehel ligipääsetavuse takistust või vajad infot alternatiivses vormis, anna meile teada:',
+            'Kui märkate veebilehel ligipääsetavuse takistust või vajate infot alternatiivses vormis, andke meile teada:',
             'E-post: tsautoteenindus@gmail.com | Telefon: +372 5558 2611 (E-R 09:00-18:00). Vastame 5 tööpäeva jooksul.',
           ],
         },
@@ -328,8 +328,8 @@ export const LEGAL_DOCS: Record<Lang, Record<LegalSlug, LegalDoc>> = {
         {
           heading: '2. Eemaldamistaotluse esitamine (IP / DMCA)',
           paragraphs: [
-            'Kui leiad, et mõni sellel veebilehel avaldatud materjal rikub Sinu autoriõigusi või kaubamärgiõigusi, saada kirjalik teade aadressile tsautoteenindus@gmail.com teemareaga "IP eemaldamistaotlus".',
-            'Palun lisa teatesse: (1) väidetavalt rikutud teose kirjeldus, (2) täpne veebiaadress (URL), kus materjal asub, (3) oma kontaktandmed ja kinnitus, et esitad taotluse heas usus õiguste omajana või tema esindajana.',
+            'Kui leiate, et mõni sellel veebilehel avaldatud materjal rikub Teie autoriõigusi või kaubamärgiõigusi, saatke kirjalik teade aadressile tsautoteenindus@gmail.com teemareaga "IP eemaldamistaotlus".',
+            'Palun lisage teatesse: (1) väidetavalt rikutud teose kirjeldus, (2) täpne veebiaadress (URL), kus materjal asub, (3) oma kontaktandmed ja kinnitus, et esitate taotluse heas usus õiguste omajana või tema esindajana.',
             'Kontrollime põhjendatud taotlusi viivitamata ja eemaldame või muudame sisu vastavalt kehtivale õigusele.',
           ],
         },
