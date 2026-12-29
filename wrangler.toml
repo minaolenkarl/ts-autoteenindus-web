@@ -6,7 +6,7 @@ workers_dev = false
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = true
+run_worker_first = ["/", "/en/*", "/ru/*", "/legal/*", "/api/*"]
 
 [[ratelimits]]
 name = "QUOTE_RATE_LIMITER"
@@ -31,7 +31,7 @@ workers_dev = true
 [env.staging.assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = true
+run_worker_first = ["/", "/en/*", "/ru/*", "/legal/*", "/api/*"]
 
 [[env.staging.ratelimits]]
 name = "QUOTE_RATE_LIMITER"

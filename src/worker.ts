@@ -40,7 +40,10 @@ function applySecurityHeaders(response: Response, url: URL): Response {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
-  return new Response(response.body, {
+  const body =
+    response.status === 204 || response.status === 304 ? null : response.body;
+
+  return new Response(body, {
     status: response.status,
     statusText: response.statusText,
     headers,

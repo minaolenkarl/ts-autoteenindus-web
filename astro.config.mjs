@@ -5,7 +5,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   build: {
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
   vite: {
     build: {
