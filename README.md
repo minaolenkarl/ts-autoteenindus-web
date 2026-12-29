@@ -25,15 +25,14 @@ npm run build
 npm test
 ```
 
-## Cloudflare Pages Deployment
+## Cloudflare Workers Deployment (Recommended)
 
 1. Push this repository to GitHub.
-2. In the **Cloudflare Dashboard**, open **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-3. Select this repository and configure build settings:
-   - **Framework preset:** Astro
+2. In the **Cloudflare Dashboard**, open **Workers & Pages** -> **Create** -> **Continue with GitHub**.
+3. Select this repository and keep the default build settings:
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. Deploy. Cloudflare automatically deploys `functions/api/quote.ts` at `/api/quote` and applies `public/_headers` and `public/_redirects`.
+   - **Deploy command:** `npx wrangler deploy`
+4. Deploy. `wrangler.toml` serves static files from `dist/` via Workers Static Assets (including `public/_headers` and `public/_redirects`) and routes `/api/quote` to `src/worker.ts`.
 
 ## Quote Form Environment Variables
 
