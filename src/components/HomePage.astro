@@ -3,8 +3,9 @@ import { Picture } from 'astro:assets';
 import heroPhoto from '../assets/photos/hero-mustang-workshop.jpg';
 import enginesPhoto from '../assets/photos/engines-hoist-yard.jpg';
 import undercarriagePhoto from '../assets/photos/undercarriage-exhaust-lift.jpg';
+import evBatteryPhoto from '../assets/photos/tsauto-ev-battery.jpg';
+import engineRebuildPhoto from '../assets/photos/tsauto-engine-rebuild.jpg';
 import rearPhoto from '../assets/photos/rear-diffuser-suspension.jpg';
-import yardPhoto from '../assets/photos/workshop-yard-vehicles.jpg';
 
 import { BUSINESS, legalPath, type Lang } from '../data/business';
 import { COPY } from '../data/i18n';
@@ -19,12 +20,19 @@ const { lang } = Astro.props;
 const t = COPY[lang];
 
 const photoMap = {
-  hero: heroPhoto,
   engines: enginesPhoto,
   undercarriage: undercarriagePhoto,
+  evBattery: evBatteryPhoto,
+  engineRebuild: engineRebuildPhoto,
   rear: rearPhoto,
-  yard: yardPhoto,
 } as const;
+
+const priceCategoryToQuote: Record<'repair' | 'diag' | 'tires' | 'climate', string> = {
+  repair: 'maintenance',
+  diag: 'diagnostics',
+  tires: 'tires',
+  climate: 'climate',
+};
 
 const workshopAddressFull =
   lang === 'et'
@@ -39,22 +47,24 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
 <!-- 1. HERO -->
 <section class="hero section--dark">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <div class="hero__status-row">
-        <LiveStatus lang={lang} variant="full" surface="dark" />
-      </div>
-      <h1>{t.hero.headline}</h1>
-      <p class="hero__lead">{t.hero.subheadline}</p>
-      <div class="hero__actions">
-        <a href="#hinnaparing" class="btn btn--primary">
-          <span>{t.hero.primaryCta}</span>
-          <Icon name="arrow" size={18} />
-        </a>
-        <a href={BUSINESS.phone.href} class="btn btn--dark-outline">
-          <Icon name="phone" size={18} />
-          <span>{t.hero.secondaryCta}</span>
-        </a>
+  <div class="hero__split">
+    <div class="hero__copy-wrap">
+      <div class="hero__copy">
+        <div class="hero__status-row">
+          <LiveStatus lang={lang} variant="full" surface="dark" />
+        </div>
+        <h1>{t.hero.headline}</h1>
+        <p class="hero__lead">{t.hero.subheadline}</p>
+        <div class="hero__actions">
+          <a href="#hinnaparing" class="btn btn--primary">
+            <span>{t.hero.primaryCta}</span>
+            <Icon name="arrow" size={18} />
+          </a>
+          <a href={BUSINESS.phone.href} class="btn btn--dark-outline">
+            <Icon name="phone" size={18} />
+            <span>{t.hero.secondaryCta}</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -63,7 +73,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <Picture
           src={heroPhoto}
           formats={['avif', 'webp']}
-          widths={[640, 960, 1280]}
+          widths={[640, 1200]}
           sizes="(max-width: 960px) 100vw, 52vw"
           alt={t.hero.photoAlt}
           loading="eager"
@@ -138,6 +148,15 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               </li>
             ))}
           </ul>
+          <a
+            href="#hinnaparing"
+            class="service-card__cta"
+            data-prefill-category={group.quoteCategory}
+            data-prefill-service={group.title}
+          >
+            <span>{t.services.cardCta}</span>
+            <Icon name="arrow" size={15} />
+          </a>
         </article>
       ))}
     </div>
@@ -185,6 +204,7 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               <tr>
                 <th scope="col">{t.services.priceColService}</th>
                 <th scope="col" class="price-table__num">{t.services.priceColPrice}</th>
+                <th scope="col" class="price-table__act"><span class="sr-only">{t.services.rowQuoteLabel}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -192,6 +212,16 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
                 <tr data-price-cat={row.category}>
                   <td>{row.service}</td>
                   <td class="price-table__num">{row.price}</td>
+                  <td class="price-table__act">
+                    <a
+                      href="#hinnaparing"
+                      class="price-row-cta"
+                      data-prefill-category={priceCategoryToQuote[row.category]}
+                      data-prefill-service={`${row.service} (${row.price})`}
+                    >
+                      {t.services.rowQuoteLabel}
+                    </a>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -255,13 +285,13 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
     <div class="gallery-grid">
       {t.gallery.items.map((item, idx) => (
-        <figure class:list={['gallery-card', idx === 0 && 'gallery-card--wide']}>
+        <figure class:list={['gallery-card', idx < 2 ? 'gallery-card--top' : 'gallery-card--bottom']}>
           <div class="gallery-card__media">
             <Picture
               src={photoMap[item.id]}
               formats={['avif', 'webp']}
-              widths={[480, 800, 1200]}
-              sizes={idx === 0 ? '(max-width: 820px) 100vw, 66vw' : '(max-width: 820px) 100vw, 33vw'}
+              widths={[480, 960]}
+              sizes={idx < 2 ? '(max-width: 820px) 100vw, 50vw' : '(max-width: 820px) 100vw, 33vw'}
               alt={item.alt}
               loading="lazy"
               class="gallery-card__img"
@@ -327,6 +357,8 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         data-errors={JSON.stringify(t.quote.errors)}
         data-submitting={t.quote.fields.submitting}
         data-submit-label={t.quote.fields.submit}
+        data-email-to={BUSINESS.email.address}
+        data-turnstile-sitekey={turnstileSiteKey}
       >
         <p class="form-required-note">{t.quote.fields.requiredNote}</p>
 
@@ -395,12 +427,24 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
         <div class="form-row form-row--three">
           <div class="form-field">
-            <label for="q-vehicle">{t.quote.fields.vehicleMakeModel} *</label>
+            <label for="q-reg">{t.quote.fields.regOrVin}</label>
+            <input
+              id="q-reg"
+              name="regOrVin"
+              type="text"
+              maxlength="20"
+              placeholder={t.quote.fields.regOrVinPlaceholder}
+              aria-describedby="q-reg-hint q-vehicle-err"
+            />
+            <span id="q-reg-hint" class="field-hint">{t.quote.fields.regOrVinHint}</span>
+          </div>
+
+          <div class="form-field">
+            <label for="q-vehicle">{t.quote.fields.vehicleMakeModel}</label>
             <input
               id="q-vehicle"
               name="vehicleMakeModel"
               type="text"
-              required
               placeholder={t.quote.fields.vehicleMakeModelPlaceholder}
               aria-describedby="q-vehicle-err"
             />
@@ -417,19 +461,6 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
               maxlength="4"
               placeholder={t.quote.fields.vehicleYearPlaceholder}
             />
-          </div>
-
-          <div class="form-field">
-            <label for="q-reg">{t.quote.fields.regOrVin}</label>
-            <input
-              id="q-reg"
-              name="regOrVin"
-              type="text"
-              maxlength="20"
-              placeholder={t.quote.fields.regOrVinPlaceholder}
-              aria-describedby="q-reg-hint"
-            />
-            <span id="q-reg-hint" class="field-hint">{t.quote.fields.regOrVinHint}</span>
           </div>
         </div>
 
@@ -472,13 +503,15 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         </div>
 
         {turnstileSiteKey && (
-          <>
-            <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
-            <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-          </>
+          <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light"></div>
         )}
 
-        <div id="q-form-error" class="form-banner form-banner--error" role="alert" hidden></div>
+        <div id="q-form-error" class="form-banner form-banner--error" role="alert" hidden>
+          <span data-error-text></span>
+          <a href="#" class="form-banner__mailto" data-error-mailto hidden>
+            {t.quote.success.mailtoFallbackBtn}
+          </a>
+        </div>
 
         <button type="submit" class="btn btn--primary form-submit" data-quote-submit>
           {t.quote.fields.submit}
@@ -492,9 +525,15 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         <h3>{t.quote.success.title}</h3>
         <p>{t.quote.success.body}</p>
         <p class="quote-success__note">{t.quote.success.fallbackNote}</p>
-        <button type="button" class="btn btn--secondary btn--sm" data-quote-reset>
-          {t.quote.success.resetBtn}
-        </button>
+        <div class="quote-success__actions">
+          <a href="#" class="btn btn--primary btn--sm" data-success-mailto hidden>
+            <Icon name="mail" size={16} />
+            <span>{t.quote.success.mailtoFallbackBtn}</span>
+          </a>
+          <button type="button" class="btn btn--secondary btn--sm" data-quote-reset>
+            {t.quote.success.resetBtn}
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -607,6 +646,18 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
   </div>
 </section>
 
+<!-- Sticky mobile conversion bar (auto-hides when quote section is visible) -->
+<div class="mobile-sticky-bar" data-mobile-sticky-bar>
+  <a href={BUSINESS.phone.href} class="btn btn--dark-outline btn--sm mobile-sticky-bar__btn">
+    <Icon name="phone" size={16} />
+    <span>{t.quote.mobileBar.call}</span>
+  </a>
+  <a href="#hinnaparing" class="btn btn--primary btn--sm mobile-sticky-bar__btn">
+    <span>{t.quote.mobileBar.quote}</span>
+    <Icon name="arrow" size={16} />
+  </a>
+</div>
+
 <script>
   // Interactive category filter tabs for the 17-item price table
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-price-filter]');
@@ -626,6 +677,39 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       });
     });
   });
+
+  // Service card & price row click-through: pre-select category and starter message in Quote Form
+  const categorySelect = document.getElementById('q-category') as HTMLSelectElement | null;
+  const messageBox = document.getElementById('q-message') as HTMLTextAreaElement | null;
+  const regInput = document.getElementById('q-reg') as HTMLInputElement | null;
+
+  document.querySelectorAll<HTMLElement>('[data-prefill-category]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const cat = el.getAttribute('data-prefill-category');
+      const service = el.getAttribute('data-prefill-service');
+      if (categorySelect && cat) {
+        categorySelect.value = cat;
+      }
+      if (messageBox && service && !messageBox.value.trim()) {
+        messageBox.value = `${service}: `;
+      }
+      window.setTimeout(() => regInput?.focus({ preventScroll: true }), 350);
+    });
+  });
+
+  // Sticky mobile bar: auto-hide when the quote section enters viewport
+  const mobileBar = document.querySelector<HTMLElement>('[data-mobile-sticky-bar]');
+  const quoteSection = document.getElementById('hinnaparing');
+  if (mobileBar && quoteSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const inView = entries.some((entry) => entry.isIntersecting);
+        mobileBar.classList.toggle('is-hidden', inView);
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(quoteSection);
+  }
 
   // Privacy-first map loader: loads OpenStreetMap iframe only on explicit user click or embeds consent.
   const mapContainer = document.querySelector('[data-map-container]') as HTMLElement | null;
@@ -665,17 +749,56 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     }
   });
 
-  // Free Quote form client-side validation and Cloudflare Pages Function submission
+  // Free Quote form client-side validation, Turnstile loader, and Cloudflare Worker submission
   const form = document.getElementById('quote-form') as HTMLFormElement | null;
   const successBox = document.getElementById('quote-success') as HTMLElement | null;
   const formBanner = document.getElementById('q-form-error') as HTMLElement | null;
+  const errorTextEl = formBanner?.querySelector('[data-error-text]') as HTMLElement | null;
+  const errorMailtoEl = formBanner?.querySelector<HTMLAnchorElement>('[data-error-mailto]') || null;
+  const successMailtoEl = successBox?.querySelector<HTMLAnchorElement>('[data-success-mailto]') || null;
   const submitBtn = document.querySelector('[data-quote-submit]') as HTMLButtonElement | null;
   const resetBtn = document.querySelector('[data-quote-reset]') as HTMLButtonElement | null;
 
   if (form) {
+    // Load Cloudflare Turnstile API dynamically without inline scripts (preserves strict CSP)
+    const siteKey = form.getAttribute('data-turnstile-sitekey') || '';
+    if (siteKey && !document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+      const tsScript = document.createElement('script');
+      tsScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      tsScript.async = true;
+      tsScript.defer = true;
+      document.head.appendChild(tsScript);
+    }
+
     const errors = JSON.parse(form.getAttribute('data-errors') || '{}') as Record<string, string>;
     const submittingText = form.getAttribute('data-submitting') || 'Sending...';
     const submitLabel = form.getAttribute('data-submit-label') || 'Send';
+    const emailTo = form.getAttribute('data-email-to') || 'tsautoteenindus@gmail.com';
+
+    const buildMailtoHref = (payload: {
+      name: string;
+      phone: string;
+      email: string;
+      vehicleMakeModel: string;
+      vehicleYear: string;
+      regOrVin: string;
+      category: string;
+      message: string;
+    }) => {
+      const vehicle = payload.vehicleMakeModel || payload.regOrVin;
+      const subject = `Hinnaparing: ${vehicle} (${payload.name})`;
+      const body = [
+        `Nimi / Name: ${payload.name}`,
+        `Telefon / Phone: ${payload.phone}`,
+        `E-post / Email: ${payload.email}`,
+        `Auto / Vehicle: ${payload.vehicleMakeModel || '-'}${payload.vehicleYear ? ` (${payload.vehicleYear})` : ''}`,
+        `Reg / VIN: ${payload.regOrVin || '-'}`,
+        `Kategooria / Category: ${payload.category}`,
+        '',
+        payload.message,
+      ].join('\n');
+      return `mailto:${emailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
 
     const setFieldError = (id: string, msg: string) => {
       const errEl = document.getElementById(`${id}-err`);
@@ -688,10 +811,10 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       ['q-name', 'q-phone', 'q-email', 'q-vehicle', 'q-message', 'q-privacy'].forEach((id) =>
         setFieldError(id, '')
       );
-      if (formBanner) {
-        formBanner.hidden = true;
-        formBanner.textContent = '';
-      }
+      document.getElementById('q-reg')?.setAttribute('aria-invalid', 'false');
+      if (formBanner) formBanner.hidden = true;
+      if (errorTextEl) errorTextEl.textContent = '';
+      if (errorMailtoEl) errorMailtoEl.hidden = true;
     };
 
     form.addEventListener('submit', async (e) => {
@@ -703,6 +826,9 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       const phone = String(fd.get('phone') || '').trim();
       const email = String(fd.get('email') || '').trim();
       const vehicleMakeModel = String(fd.get('vehicleMakeModel') || '').trim();
+      const vehicleYear = String(fd.get('vehicleYear') || '').trim();
+      const regOrVin = String(fd.get('regOrVin') || '').trim();
+      const category = String(fd.get('category') || 'maintenance');
       const message = String(fd.get('message') || '').trim();
       const privacyAccepted = fd.get('privacyAccepted') === 'on';
 
@@ -715,7 +841,10 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
       if (name.length < 2) fail('q-name', errors.name || 'Required');
       if (!/^[+\d\s().-]{6,25}$/.test(phone)) fail('q-phone', errors.phone || 'Invalid phone');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('q-email', errors.email || 'Invalid email');
-      if (vehicleMakeModel.length < 2) fail('q-vehicle', errors.vehicleMakeModel || 'Required');
+      if (vehicleMakeModel.length < 2 && regOrVin.length < 3) {
+        fail('q-vehicle', errors.vehicleOrReg || 'Required');
+        document.getElementById('q-reg')?.setAttribute('aria-invalid', 'true');
+      }
       if (message.length < 10) fail('q-message', errors.message || 'Too short');
       if (!privacyAccepted) fail('q-privacy', errors.privacy || 'Required');
 
@@ -729,41 +858,62 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
         submitBtn.textContent = submittingText;
       }
 
-      try {
-        const payload = {
-          lang: String(fd.get('lang') || 'et'),
-          name,
-          phone,
-          email,
-          vehicleMakeModel,
-          vehicleYear: String(fd.get('vehicleYear') || '').trim(),
-          regOrVin: String(fd.get('regOrVin') || '').trim(),
-          category: String(fd.get('category') || 'maintenance'),
-          message,
-          privacyAccepted,
-          marketingOptIn: fd.get('marketingOptIn') === 'on',
-          website: String(fd.get('website') || ''),
-          turnstileToken: String(fd.get('cf-turnstile-response') || ''),
-        };
+      const payload = {
+        lang: String(fd.get('lang') || 'et'),
+        name,
+        phone,
+        email,
+        vehicleMakeModel,
+        vehicleYear,
+        regOrVin,
+        category,
+        message,
+        privacyAccepted,
+        marketingOptIn: fd.get('marketingOptIn') === 'on',
+        website: String(fd.get('website') || ''),
+        turnstileToken: String(fd.get('cf-turnstile-response') || ''),
+      };
+      const mailtoHref = buildMailtoHref(payload);
 
+      try {
         const res = await fetch('/api/quote', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload),
         });
 
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          delivered?: boolean;
+          error?: string;
+        };
 
         if (res.ok && data.ok) {
           form.hidden = true;
+          if (successMailtoEl) {
+            if (data.delivered === false) {
+              successMailtoEl.href = mailtoHref;
+              successMailtoEl.hidden = false;
+            } else {
+              successMailtoEl.hidden = true;
+            }
+          }
           if (successBox) successBox.hidden = false;
-        } else if (formBanner) {
-          formBanner.textContent = data.error || errors.generic || 'Submission failed.';
+        } else if (formBanner && errorTextEl) {
+          errorTextEl.textContent = data.error || errors.generic || 'Submission failed.';
+          if (errorMailtoEl) {
+            errorMailtoEl.href = mailtoHref;
+            errorMailtoEl.hidden = false;
+          }
           formBanner.hidden = false;
         }
       } catch {
-        if (formBanner) {
-          formBanner.textContent = errors.network || 'Network error.';
+        if (formBanner && errorTextEl) {
+          errorTextEl.textContent = errors.network || 'Network error.';
+          if (errorMailtoEl) {
+            errorMailtoEl.href = mailtoHref;
+            errorMailtoEl.hidden = false;
+          }
           formBanner.hidden = false;
         }
       } finally {
@@ -784,23 +934,28 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 </script>
 
 <style>
-  /* Hero */
+  /* Hero: edge-to-edge right-bleed split on wide desktop, compact image-first on mobile */
   .hero {
-    padding-block: 24px 40px;
+    padding-block: 0 36px;
     border-top: none;
+    overflow: hidden;
   }
 
-  @media (min-width: 960px) {
-    .hero {
-      padding-block: 52px 64px;
-    }
-  }
-
-  .hero__grid {
+  .hero__split {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 22px;
-    align-items: center;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .hero__copy-wrap {
+    padding: 4px 18px 0;
+  }
+
+  @media (min-width: 768px) {
+    .hero__copy-wrap {
+      padding-inline: 28px;
+    }
   }
 
   @media (max-width: 959px) {
@@ -810,13 +965,46 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
     .hero__frame {
       aspect-ratio: 16 / 9;
+      border-left: none;
+      border-right: none;
+      border-radius: 0;
     }
   }
 
   @media (min-width: 960px) {
-    .hero__grid {
-      grid-template-columns: 1fr 1.05fr;
-      gap: 48px;
+    .hero {
+      padding-block: 0 48px;
+    }
+
+    .hero__split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      gap: 0;
+    }
+
+    .hero__copy-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 56px 48px 44px 36px;
+    }
+
+    .hero__copy {
+      width: 100%;
+      max-width: 660px;
+    }
+
+    .hero__media {
+      display: flex;
+    }
+
+    .hero__frame {
+      width: 100%;
+      min-height: 460px;
+      height: 100%;
+      border: none;
+      border-left: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      border-radius: 0;
     }
   }
 
@@ -839,10 +1027,8 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
 
   .hero__frame {
     border: 1px solid var(--border-dark);
-    border-radius: var(--radius-md);
     overflow: hidden;
     background-color: var(--bg-dark-elevated);
-    aspect-ratio: 4 / 3;
   }
 
   .hero__img {
@@ -1018,6 +1204,25 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     flex-shrink: 0;
   }
 
+  .service-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .service-card__cta:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
   /* Price List */
   .pricing-layout {
     display: grid;
@@ -1107,6 +1312,31 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     white-space: nowrap;
   }
 
+  .price-table__act {
+    text-align: right !important;
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .price-row-cta {
+    display: inline-block;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+
+  .price-row-cta:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
   /* Process */
   .process-grid {
     list-style: none;
@@ -1189,19 +1419,23 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     font-size: 1.05rem;
   }
 
-  /* Gallery */
+  /* Gallery: balanced 2-up top row + 3-up bottom row with uniform desktop heights */
   .gallery-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  @media (min-width: 780px) {
+  @media (min-width: 820px) {
     .gallery-grid {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
     }
 
-    .gallery-card--wide {
+    .gallery-card--top {
+      grid-column: span 3;
+    }
+
+    .gallery-card--bottom {
       grid-column: span 2;
     }
   }
@@ -1222,8 +1456,16 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     background-color: var(--bg-dark);
   }
 
-  .gallery-card--wide .gallery-card__media {
-    aspect-ratio: 16 / 10;
+  @media (min-width: 820px) {
+    .gallery-card--top .gallery-card__media {
+      aspect-ratio: auto;
+      height: 320px;
+    }
+
+    .gallery-card--bottom .gallery-card__media {
+      aspect-ratio: auto;
+      height: 260px;
+    }
   }
 
   .gallery-card__img {
@@ -1466,6 +1708,21 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     background-color: #F2DBD8;
     border: 1px solid var(--accent);
     color: #6B1E18;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-banner__mailto {
+    font-weight: 600;
+    color: #6B1E18;
+    text-decoration: underline;
+  }
+
+  .quote-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .form-submit {
@@ -1620,5 +1877,42 @@ const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=24.729
     height: 100%;
     min-height: 380px;
     border: 0;
+  }
+
+  /* Sticky mobile conversion bar */
+  .mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border-dark);
+    transition: transform 180ms ease;
+  }
+
+  .mobile-sticky-bar.is-hidden {
+    transform: translateY(110%);
+    pointer-events: none;
+  }
+
+  .mobile-sticky-bar__btn {
+    width: 100%;
+  }
+
+  @media (min-width: 960px) {
+    .mobile-sticky-bar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 959px) {
+    :global(.site-footer) {
+      padding-bottom: 84px;
+    }
   }
 </style>

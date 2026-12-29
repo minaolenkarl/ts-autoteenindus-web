@@ -157,15 +157,29 @@ const t = COPY[lang].cookies;
   const analyticsBox = document.getElementById('consent-analytics') as HTMLInputElement | null;
   const embedsBox = document.getElementById('consent-embeds') as HTMLInputElement | null;
 
+  let lastFocusedTrigger: HTMLElement | null = null;
+
+  function getFocusableInModal(): HTMLElement[] {
+    if (!modal) return [];
+    return Array.from(
+      modal.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
   function syncInputs(state: ConsentState | null) {
     if (analyticsBox) analyticsBox.checked = Boolean(state?.analytics);
     if (embedsBox) embedsBox.checked = Boolean(state?.embeds);
   }
 
-  function openModal() {
+  function openModal(trigger?: HTMLElement | null) {
+    lastFocusedTrigger = trigger || (document.activeElement as HTMLElement | null);
     syncInputs(readConsent());
     if (modal) modal.hidden = false;
     if (banner) banner.hidden = true;
+    const focusables = getFocusableInModal();
+    focusables[0]?.focus();
   }
 
   function closeModal() {
@@ -173,6 +187,8 @@ const t = COPY[lang].cookies;
     if (!readConsent() && banner) {
       banner.hidden = false;
     }
+    lastFocusedTrigger?.focus();
+    lastFocusedTrigger = null;
   }
 
   const existing = readConsent();
@@ -187,6 +203,8 @@ const t = COPY[lang].cookies;
       writeConsent(true, true);
       if (banner) banner.hidden = true;
       if (modal) modal.hidden = true;
+      lastFocusedTrigger?.focus();
+      lastFocusedTrigger = null;
     });
   });
 
@@ -195,11 +213,13 @@ const t = COPY[lang].cookies;
       writeConsent(false, false);
       if (banner) banner.hidden = true;
       if (modal) modal.hidden = true;
+      lastFocusedTrigger?.focus();
+      lastFocusedTrigger = null;
     });
   });
 
-  document.querySelectorAll('[data-cookie-manage], [data-open-cookie-settings]').forEach((btn) => {
-    btn.addEventListener('click', openModal);
+  document.querySelectorAll<HTMLElement>('[data-cookie-manage], [data-open-cookie-settings]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn));
   });
 
   document.querySelectorAll('[data-cookie-close]').forEach((el) => {
@@ -211,12 +231,29 @@ const t = COPY[lang].cookies;
       writeConsent(Boolean(analyticsBox?.checked), Boolean(embedsBox?.checked));
       if (banner) banner.hidden = true;
       if (modal) modal.hidden = true;
+      lastFocusedTrigger?.focus();
+      lastFocusedTrigger = null;
     });
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && !modal.hidden) {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') {
       closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getFocusableInModal();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 </script>

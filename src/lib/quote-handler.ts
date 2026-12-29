@@ -78,8 +78,11 @@ export async function handleQuoteRequest(request: Request, env: QuoteEnv): Promi
   if (!EMAIL_RE.test(email)) {
     return jsonResponse({ ok: false, error: 'Valid email address is required.' }, 400);
   }
-  if (vehicleMakeModel.length < 2) {
-    return jsonResponse({ ok: false, error: 'Vehicle make and model are required.' }, 400);
+  if (vehicleMakeModel.length < 2 && regOrVin.length < 3) {
+    return jsonResponse(
+      { ok: false, error: 'Vehicle make/model or registration plate / VIN is required.' },
+      400
+    );
   }
   if (message.length < 10) {
     return jsonResponse({ ok: false, error: 'Please describe the requested work.' }, 400);
@@ -110,12 +113,13 @@ export async function handleQuoteRequest(request: Request, env: QuoteEnv): Promi
 
   const toEmail = env.QUOTE_TO_EMAIL || 'tsautoteenindus@gmail.com';
   const fromEmail = env.QUOTE_FROM_EMAIL || 'no-reply@tsauto.ee';
+  const vehicleLabel = vehicleMakeModel || regOrVin;
   const textBody = [
     `New Quote Request (${lang.toUpperCase()})`,
     `Name: ${name}`,
     `Phone: ${phone}`,
     `Email: ${email}`,
-    `Vehicle: ${vehicleMakeModel}${vehicleYear ? ` (${vehicleYear})` : ''}`,
+    `Vehicle: ${vehicleMakeModel || 'See plate / VIN'}${vehicleYear ? ` (${vehicleYear})` : ''}`,
     `Reg / VIN: ${regOrVin || 'Not provided'}`,
     `Category: ${category}`,
     `Marketing opt-in: ${marketingOptIn ? 'Yes' : 'No'}`,
@@ -135,7 +139,7 @@ export async function handleQuoteRequest(request: Request, env: QuoteEnv): Promi
         from: `TS Autoteenindus <${fromEmail}>`,
         to: [toEmail],
         reply_to: email,
-        subject: `Hinnaparing: ${vehicleMakeModel} (${name})`,
+        subject: `Hinnaparing: ${vehicleLabel} (${name})`,
         text: textBody,
       }),
     });

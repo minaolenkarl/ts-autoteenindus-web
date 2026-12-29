@@ -2,6 +2,7 @@ import type { Lang, LegalSlug } from './business';
 
 export interface ServiceGroup {
   id: string;
+  quoteCategory: string;
   icon: 'wrench' | 'diag' | 'tire' | 'chassis' | 'climate' | 'engine';
   title: string;
   summary: string;
@@ -22,7 +23,7 @@ export interface ProcessStep {
 }
 
 export interface GalleryItem {
-  id: 'hero' | 'engines' | 'undercarriage' | 'rear' | 'yard';
+  id: 'engines' | 'undercarriage' | 'evBattery' | 'engineRebuild' | 'rear';
   caption: string;
   alt: string;
   tag: string;
@@ -83,6 +84,8 @@ export interface SiteCopy {
       tires: string;
     };
     priceItems: PriceItem[];
+    cardCta: string;
+    rowQuoteLabel: string;
     askQuoteCta: string;
   };
   process: {
@@ -137,7 +140,7 @@ export interface SiteCopy {
       name: string;
       phone: string;
       email: string;
-      vehicleMakeModel: string;
+      vehicleOrReg: string;
       message: string;
       privacy: string;
       generic: string;
@@ -147,7 +150,12 @@ export interface SiteCopy {
       title: string;
       body: string;
       fallbackNote: string;
+      mailtoFallbackBtn: string;
       resetBtn: string;
+    };
+    mobileBar: {
+      call: string;
+      quote: string;
     };
   };
   contact: {
@@ -229,7 +237,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Keelevalik',
     },
     hero: {
-      headline: 'Autode hooldus, remont ja diagnostika Tallinnas',
+      headline: 'Aus autoremont ja diagnostika Pärnu maanteel. Töötund 42 €.',
       subheadline:
         'Teostame sõiduautode hooldus- ja remonditöid rehvivahetusest kuni mootori- ja käigukastiremondini. Otse suhtlus mehaanikuga, selged hinnad ja täpne töö.',
       primaryCta: 'Küsi tasuta hinnapakkumist',
@@ -241,7 +249,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       factRateLabel: 'Töötund',
       factRateValue: '42 €/h (sis. KM)',
       factReviewsLabel: 'Google arvustused',
-      factReviewsCta: 'Vaata klientide tagasisidet',
+      factReviewsCta: '5.0 / 5 Google arvustused',
       photoAlt:
         'Must Ford Mustang GT kabriolett pargitud TS Autoteenindus töökoja ees aadressil Pärnu maantee 148, Tallinn',
     },
@@ -252,6 +260,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       groups: [
         {
           id: 'maintenance',
+          quoteCategory: 'maintenance',
           icon: 'wrench',
           title: 'Hooldus ja üldremont',
           summary:
@@ -266,6 +275,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'diagnostics',
+          quoteCategory: 'diagnostics',
           icon: 'diag',
           title: 'Diagnostika ja elektritööd',
           summary:
@@ -280,6 +290,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'undercarriage',
+          quoteCategory: 'suspension',
           icon: 'chassis',
           title: 'Veermik, väljalase ja keevitus',
           summary:
@@ -294,6 +305,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'tires',
+          quoteCategory: 'tires',
           icon: 'tire',
           title: 'Rehvivahetus ja veljetööd',
           summary:
@@ -308,6 +320,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'climate',
+          quoteCategory: 'climate',
           icon: 'climate',
           title: 'Kliima- ja konditsioneeriteenus',
           summary:
@@ -321,6 +334,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'major',
+          quoteCategory: 'maintenance',
           icon: 'engine',
           title: 'Suuremahulised mootoritööd',
           summary:
@@ -384,6 +398,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Plekkveljega rehvivahetus', price: '45 €', category: 'tires' },
         { service: 'Rataste vahetus', price: '30 €', category: 'tires' },
       ],
+      cardCta: 'Küsi pakkumist',
+      rowQuoteLabel: 'Küsi hinda',
       askQuoteCta: 'Küsi täpset pakkumist oma autole',
     },
     process: {
@@ -430,12 +446,6 @@ export const COPY: Record<Lang, SiteCopy> = {
       lead: 'Kõik fotod on tehtud TS Autoteeninduse töökojas Pärnu maantee 148 aadressil.',
       items: [
         {
-          id: 'hero',
-          tag: 'Töökoda',
-          caption: 'TS Autoteenindus Pärnu maantee 148 sisehoovis, Tallinn.',
-          alt: 'Must Ford Mustang GT kabriolett pargitud TS Autoteenindus töökoja ees Pärnu maantee 148',
-        },
-        {
           id: 'engines',
           tag: 'Mootoritööd',
           caption: 'Mootorite eemaldus, hooldus ja kapitaalremont töökoja tõsteseadmetega.',
@@ -448,16 +458,22 @@ export const COPY: Record<Lang, SiteCopy> = {
           alt: 'Sõiduki põhjaalune tõstukil koos roostevaba topeltväljalaske ja šassiitugevdusega',
         },
         {
+          id: 'evBattery',
+          tag: 'Hübriid- ja elektrisõidukid',
+          caption: 'Kõrgepinge hübriidakude diagnostika, avamine ja moodulite hooldus.',
+          alt: 'Avatud hübriidsõiduki kõrgepinge akupakk töölaual koos oranžide kõrgepingekaablite ja tööriistadega',
+        },
+        {
+          id: 'engineRebuild',
+          tag: 'Mootori remont',
+          caption: 'Mootoriploki ja plokikaane täpne koostamine ning ketikomplektide vahetus.',
+          alt: 'Lahtivõetud mootoriplokk ja plokikaas töökojas punase hüdrotõstuki kõrval',
+        },
+        {
           id: 'rear',
           tag: 'Tagasild ja summuti',
           caption: 'Tagavedrustuse, diferentsiaali ja topeltväljalaske täpne seadistus.',
           alt: 'Sõiduki tagaosa altvaade tõstukil, näha topeltsummuti, tagadiferentsiaal ja vedrustus',
-        },
-        {
-          id: 'yard',
-          tag: 'Kliendiparkla',
-          caption: 'Mugav ligipääs ja parkimine otse töökoja ukse ees Pärnu maantee ääres.',
-          alt: 'Sinine Nissan 350Z ja kliendiautod pargitud TS Autoteeninduse hoovis',
         },
       ],
     },
@@ -469,7 +485,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       warrantyTitle: '2-aastane garantii ja läbipaistev hind',
       warrantyText:
         'Kõigile teostatud remonditöödele ja meie tarnitud uutele varuosadele kehtib Eesti seadusest tulenev 2-aastane pretensiooniõigus (VÕS). Lisatööd kinnitatakse alati enne tegemist.',
-      reviewsCta: 'Vaata TS Autoteeninduse Google arvustusi',
+      reviewsCta: '5.0 / 5 Google arvustused',
       fields: {
         name: 'Täisnimi',
         namePlaceholder: 'Nt Mart Tamm',
@@ -481,9 +497,9 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleMakeModelPlaceholder: 'Nt Audi A6 Avant, BMW 320d',
         vehicleYear: 'Väljalaskeaasta',
         vehicleYearPlaceholder: 'Nt 2018',
-        regOrVin: 'Registreerimisnumber või VIN-kood (valikuline)',
+        regOrVin: 'Registreerimisnumber või VIN-kood',
         regOrVinPlaceholder: 'Nt 123ABC või WBA...',
-        regOrVinHint: 'Aitab leida täpsed varuosad ja koostada kiirema hinnapakkumise.',
+        regOrVinHint: 'Piisab ka ainult Eesti registreerimisnumbrist (nt 123ABC), et leida täpsed varuosad.',
         category: 'Teenuse kategooria',
         message: 'Probleemi või soovitud töö kirjeldus',
         messagePlaceholder:
@@ -512,17 +528,22 @@ export const COPY: Record<Lang, SiteCopy> = {
         name: 'Palun sisesta oma nimi.',
         phone: 'Palun sisesta kehtiv telefoninumber.',
         email: 'Palun sisesta kehtiv e-posti aadress.',
-        vehicleMakeModel: 'Palun märgi sõiduki mark ja mudel.',
+        vehicleOrReg: 'Palun sisesta auto mark ja mudel või registreerimisnumber / VIN.',
         message: 'Palun kirjelda soovitud tööd või probleemi (vähemalt 10 tähemärki).',
         privacy: 'Päringu saatmiseks tuleb kinnitada privaatsuspoliitikaga tutvumine.',
         generic: 'Päringu saatmine ebaõnnestus. Palun kontrolli välju või helista 5558 2611.',
-        network: 'Ühendus serveriga katkes. Palun proovi uuesti või helista 5558 2611.',
+        network: 'Ühendus serveriga katkes. Palun proovi uuesti või saada päring e-postiga.',
       },
       success: {
         title: 'Hinnapäring on kätte saadud',
         body: 'Aitäh! Võtame Sinuga ühendust tööpäevadel kell 09:00-18:00.',
         fallbackNote: 'Kiirema küsimuse korral helista julgelt numbril 5558 2611.',
+        mailtoFallbackBtn: 'Saada koopia otse e-posti rakendusega',
         resetBtn: 'Saada uus päring',
+      },
+      mobileBar: {
+        call: 'Helista 5558 2611',
+        quote: 'Hinnapäring',
       },
     },
     contact: {
@@ -624,7 +645,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Language selector',
     },
     hero: {
-      headline: 'Vehicle maintenance, repair, and diagnostics in Tallinn',
+      headline: 'Straightforward auto repair and diagnostics on Pärnu mnt. 42 €/h rate.',
       subheadline:
         'We handle passenger car servicing from seasonal tire changes to full engine and gearbox rebuilds. Direct communication with the mechanic, clear pricing, and precise work.',
       primaryCta: 'Request Free Quote',
@@ -636,7 +657,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       factRateLabel: 'Labor Rate',
       factRateValue: '42 €/h (incl. VAT)',
       factReviewsLabel: 'Google Reviews',
-      factReviewsCta: 'Read customer reviews',
+      factReviewsCta: '5.0 / 5 on Google',
       photoAlt:
         'Black Ford Mustang GT convertible parked outside the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn',
     },
@@ -647,6 +668,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       groups: [
         {
           id: 'maintenance',
+          quoteCategory: 'maintenance',
           icon: 'wrench',
           title: 'Maintenance & General Repair',
           summary:
@@ -661,6 +683,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'diagnostics',
+          quoteCategory: 'diagnostics',
           icon: 'diag',
           title: 'Diagnostics & Auto Electrical',
           summary:
@@ -675,6 +698,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'undercarriage',
+          quoteCategory: 'suspension',
           icon: 'chassis',
           title: 'Suspension, Exhaust & Welding',
           summary:
@@ -689,6 +713,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'tires',
+          quoteCategory: 'tires',
           icon: 'tire',
           title: 'Tire Change & Alloy Wheel Repair',
           summary:
@@ -703,6 +728,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'climate',
+          quoteCategory: 'climate',
           icon: 'climate',
           title: 'AC & Climate Control Service',
           summary:
@@ -716,6 +742,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'major',
+          quoteCategory: 'maintenance',
           icon: 'engine',
           title: 'Major Engine & Mechanical Work',
           summary:
@@ -779,6 +806,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Steel wheel tire change', price: '45 €', category: 'tires' },
         { service: 'Complete wheel set swap', price: '30 €', category: 'tires' },
       ],
+      cardCta: 'Request quote',
+      rowQuoteLabel: 'Quote',
       askQuoteCta: 'Request a quote for your vehicle',
     },
     process: {
@@ -825,12 +854,6 @@ export const COPY: Record<Lang, SiteCopy> = {
       lead: 'All photographs were taken at the TS Autoteenindus workshop at Pärnu maantee 148, Tallinn.',
       items: [
         {
-          id: 'hero',
-          tag: 'Workshop',
-          caption: 'TS Autoteenindus courtyard at Pärnu maantee 148, Tallinn.',
-          alt: 'Black Ford Mustang GT convertible parked outside the TS Autoteenindus workshop at Pärnu maantee 148',
-        },
-        {
           id: 'engines',
           tag: 'Engine Work',
           caption: 'In-house engine removal, servicing, and major mechanical rebuilds.',
@@ -843,16 +866,22 @@ export const COPY: Record<Lang, SiteCopy> = {
           alt: 'Vehicle undercarriage on a red workshop lift showing stainless dual exhaust and chassis brace',
         },
         {
+          id: 'evBattery',
+          tag: 'Hybrid & EV Systems',
+          caption: 'High-voltage hybrid battery pack diagnostics, inspection, and module servicing.',
+          alt: 'Open high-voltage hybrid vehicle battery pack on workbench showing orange wiring and battery modules',
+        },
+        {
+          id: 'engineRebuild',
+          tag: 'Engine Rebuild',
+          caption: 'Precision engine block, cylinder head assembly, and timing chain servicing.',
+          alt: 'Disassembled engine block and cylinder head next to a red hydraulic engine hoist inside TS Autoteenindus',
+        },
+        {
           id: 'rear',
           tag: 'Rear Axle & Exhaust',
           caption: 'Rear suspension, differential, and dual exhaust alignment on the lift.',
           alt: 'Rear underside view of a vehicle on the lift showing dual exhaust tips, differential, and suspension',
-        },
-        {
-          id: 'yard',
-          tag: 'Customer Yard',
-          caption: 'Convenient drive-in parking right outside the workshop off Pärnu maantee.',
-          alt: 'Blue Nissan 350Z and customer vehicles parked in the TS Autoteenindus courtyard',
         },
       ],
     },
@@ -864,7 +893,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       warrantyTitle: '2-Year Statutory Warranty & Clear Quotes',
       warrantyText:
         'All repair work and new spare parts supplied by TS Autoteenindus OÜ carry a 2-year consumer warranty under Estonian law (VÕS). Additional work is always approved with you first.',
-      reviewsCta: 'Read TS Autoteenindus Google Reviews',
+      reviewsCta: '5.0 / 5 Google Reviews',
       fields: {
         name: 'Full Name',
         namePlaceholder: 'e.g. John Smith',
@@ -876,9 +905,9 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleMakeModelPlaceholder: 'e.g. Audi A6 Avant, BMW 320d',
         vehicleYear: 'Model Year',
         vehicleYearPlaceholder: 'e.g. 2018',
-        regOrVin: 'Registration Plate or VIN (optional)',
+        regOrVin: 'Registration Plate or VIN',
         regOrVinPlaceholder: 'e.g. 123ABC or WBA...',
-        regOrVinHint: 'Helps us look up exact replacement parts for an accurate estimate.',
+        regOrVinHint: 'An Estonian plate (e.g. 123ABC) or VIN alone is enough to look up exact parts.',
         category: 'Service Category',
         message: 'Problem Description / Requested Work',
         messagePlaceholder:
@@ -907,17 +936,22 @@ export const COPY: Record<Lang, SiteCopy> = {
         name: 'Please enter your full name.',
         phone: 'Please enter a valid phone number.',
         email: 'Please enter a valid email address.',
-        vehicleMakeModel: 'Please enter your vehicle make and model.',
+        vehicleOrReg: 'Please enter either your vehicle make/model or registration plate / VIN.',
         message: 'Please describe the requested work or issue (at least 10 characters).',
         privacy: 'You must acknowledge the Privacy Policy before submitting.',
         generic: 'Could not submit your request. Please check the fields or call 5558 2611.',
-        network: 'Connection error. Please try again or call 5558 2611.',
+        network: 'Connection error. Please try again or send via your email app below.',
       },
       success: {
         title: 'Quote request received',
         body: 'Thank you. We will get back to you during working hours (Mon-Fri 09:00-18:00).',
         fallbackNote: 'For urgent repairs, call us directly at 5558 2611.',
+        mailtoFallbackBtn: 'Open pre-filled email in your mail app',
         resetBtn: 'Send another request',
+      },
+      mobileBar: {
+        call: 'Call 5558 2611',
+        quote: 'Free Quote',
       },
     },
     contact: {
@@ -1019,7 +1053,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       langLabel: 'Выбор языка',
     },
     hero: {
-      headline: 'Обслуживание, ремонт и диагностика автомобилей в Таллинне',
+      headline: 'Честный авторемонт и диагностика на Pärnu mnt. Нормо-час 42 €.',
       subheadline:
         'Выполняем полный спектр работ для легковых автомобилей: от сезонного шиномонтажа до капитального ремонта двигателя и коробки передач. Прямое общение с механиком и понятные цены.',
       primaryCta: 'Запросить бесплатный расчет',
@@ -1031,7 +1065,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       factRateLabel: 'Нормо-час',
       factRateValue: '42 €/ч (с НСО)',
       factReviewsLabel: 'Отзывы в Google',
-      factReviewsCta: 'Смотреть отзывы клиентов',
+      factReviewsCta: '5.0 / 5 в Google',
       photoAlt:
         'Черный кабриолет Ford Mustang GT припаркован перед автосервисом TS Autoteenindus по адресу Pärnu maantee 148, Таллинн',
     },
@@ -1042,6 +1076,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       groups: [
         {
           id: 'maintenance',
+          quoteCategory: 'maintenance',
           icon: 'wrench',
           title: 'ТО и общий ремонт',
           summary:
@@ -1056,6 +1091,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'diagnostics',
+          quoteCategory: 'diagnostics',
           icon: 'diag',
           title: 'Диагностика и автоэлектрика',
           summary:
@@ -1070,6 +1106,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'undercarriage',
+          quoteCategory: 'suspension',
           icon: 'chassis',
           title: 'Ходовая, выхлоп и сварка',
           summary:
@@ -1084,6 +1121,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'tires',
+          quoteCategory: 'tires',
           icon: 'tire',
           title: 'Шиномонтаж и ремонт дисков',
           summary:
@@ -1098,6 +1136,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'climate',
+          quoteCategory: 'climate',
           icon: 'climate',
           title: 'Обслуживание кондиционера',
           summary:
@@ -1111,6 +1150,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         },
         {
           id: 'major',
+          quoteCategory: 'maintenance',
           icon: 'engine',
           title: 'Крупный ремонт двигателя',
           summary:
@@ -1174,6 +1214,8 @@ export const COPY: Record<Lang, SiteCopy> = {
         { service: 'Шиномонтаж со стальными дисками', price: '45 €', category: 'tires' },
         { service: 'Перестановка колес в сборе', price: '30 €', category: 'tires' },
       ],
+      cardCta: 'Узнать цену',
+      rowQuoteLabel: 'Запрос',
       askQuoteCta: 'Узнать точную цену для вашего авто',
     },
     process: {
@@ -1220,12 +1262,6 @@ export const COPY: Record<Lang, SiteCopy> = {
       lead: 'Все фотографии сделаны в автосервисе TS Autoteenindus по адресу Pärnu maantee 148 в Таллинне.',
       items: [
         {
-          id: 'hero',
-          tag: 'Мастерская',
-          caption: 'Автосервис TS Autoteenindus во дворе на Pärnu maantee 148, Таллинн.',
-          alt: 'Черный кабриолет Ford Mustang GT перед сервисом TS Autoteenindus на Pärnu maantee 148',
-        },
-        {
           id: 'engines',
           tag: 'Двигатели',
           caption: 'Снятие, обслуживание и капитальный ремонт двигателей в нашей мастерской.',
@@ -1238,16 +1274,22 @@ export const COPY: Record<Lang, SiteCopy> = {
           alt: 'Днище автомобиля на красном подъемнике с двойным выхлопом из нержавеющей стали и распоркой',
         },
         {
+          id: 'evBattery',
+          tag: 'Гибриды и электромобили',
+          caption: 'Диагностика, вскрытие и обслуживание высоковольтных батарей гибридных авто.',
+          alt: 'Открытая высоковольтная батарея гибридного автомобиля на рабочем столе с оранжевой проводкой',
+        },
+        {
+          id: 'engineRebuild',
+          tag: 'Ремонт двигателя',
+          caption: 'Точная сборка блока цилиндров, головки блока и замена цепей ГРМ в мастерской.',
+          alt: 'Разобранный блок двигателя рядом с красным гидравлическим краном в мастерской TS Autoteenindus',
+        },
+        {
           id: 'rear',
           tag: 'Задний мост и выхлоп',
           caption: 'Настройка задней подвески, дифференциала и двойного выхлопа на подъемнике.',
           alt: 'Вид на заднюю часть днища автомобиля на подъемнике с двойным выхлопом и подвеской',
-        },
-        {
-          id: 'yard',
-          tag: 'Парковка',
-          caption: 'Удобный заезд и парковка прямо перед мастерской со стороны Pärnu maantee.',
-          alt: 'Синий Nissan 350Z и автомобили клиентов на парковке TS Autoteenindus',
         },
       ],
     },
@@ -1259,7 +1301,7 @@ export const COPY: Record<Lang, SiteCopy> = {
       warrantyTitle: 'Гарантия 2 года и прозрачная смета',
       warrantyText:
         'На все выполненные работы и поставленные нами новые запчасти действует законная 2-летняя гарантия для потребителей (VÕS). Дополнительные работы всегда согласуются заранее.',
-      reviewsCta: 'Смотреть отзывы TS Autoteenindus в Google',
+      reviewsCta: '5.0 / 5 Отзывы в Google',
       fields: {
         name: 'Имя и фамилия',
         namePlaceholder: 'Напр. Алексей Иванов',
@@ -1271,9 +1313,9 @@ export const COPY: Record<Lang, SiteCopy> = {
         vehicleMakeModelPlaceholder: 'Напр. Audi A6 Avant, BMW 320d',
         vehicleYear: 'Год выпуска',
         vehicleYearPlaceholder: 'Напр. 2018',
-        regOrVin: 'Госномер или VIN-код (необязательно)',
+        regOrVin: 'Госномер или VIN-код',
         regOrVinPlaceholder: 'Напр. 123ABC или WBA...',
-        regOrVinHint: 'Поможет точно подобрать запчасти и быстрее назвать цену.',
+        regOrVinHint: 'Достаточно одного эстонского госномера (напр. 123ABC) или VIN для точного подбора запчастей.',
         category: 'Категория услуги',
         message: 'Описание проблемы или требуемых работ',
         messagePlaceholder:
@@ -1302,17 +1344,22 @@ export const COPY: Record<Lang, SiteCopy> = {
         name: 'Пожалуйста, введите ваше имя.',
         phone: 'Пожалуйста, введите корректный номер телефона.',
         email: 'Пожалуйста, введите корректный адрес эл. почты.',
-        vehicleMakeModel: 'Пожалуйста, укажите марку и модель автомобиля.',
+        vehicleOrReg: 'Укажите марку и модель автомобиля или госномер / VIN.',
         message: 'Пожалуйста, опишите проблему или нужную работу (минимум 10 символов).',
         privacy: 'Для отправки запроса подтвердите ознакомление с политикой конфиденциальности.',
         generic: 'Не удалось отправить запрос. Проверьте поля или позвоните 5558 2611.',
-        network: 'Ошибка соединения. Попробуйте снова или позвоните 5558 2611.',
+        network: 'Ошибка соединения. Попробуйте снова или отправьте через почтовую программу.',
       },
       success: {
         title: 'Запрос получен',
         body: 'Спасибо! Мы свяжемся с вами в рабочие дни с 09:00 до 18:00.',
         fallbackNote: 'По срочным вопросам звоните напрямую: 5558 2611.',
+        mailtoFallbackBtn: 'Отправить копию через почтовую программу',
         resetBtn: 'Отправить новый запрос',
+      },
+      mobileBar: {
+        call: 'Позвонить 5558 2611',
+        quote: 'Расчет цены',
       },
     },
     contact: {
